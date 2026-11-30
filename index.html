@@ -398,21 +398,17 @@ th[aria-sort=descending] button::after { content: " ↓"; }
       <div id="stats-kpis" class="stats-kpi-grid"></div>
       <div class="stats-charts-row">
         <section class="card stats-chart-card">
-          <h3>Bölgelere Göre Akgün ve İstidrak Dağılımı</h3>
+          <h3>Bölgelere Göre Dağılım <small>(kayıt · tekil sahâbî)</small></h3>
           <div id="stats-region-svg"></div>
         </section>
         <section class="card stats-chart-card">
-          <h3>İlişki Türlerine Göre Dağılım (Birleşik)</h3>
+          <h3>İlişki Türlerine Göre Dağılım</h3>
           <div id="stats-category-svg"></div>
         </section>
       </div>
       <div class="stats-grid">
-        <section class="card stats-card"><h3>En çok kaydı olan 15 merkez (Akgün + İstidrak)</h3><ol id="stats-city" class="bar-list"></ol></section>
-        <section class="card stats-card"><h3>Akgün — Bölgelere göre kayıt sayısı</h3><ol id="stats-region" class="bar-list"></ol></section>
-        <section class="card stats-card"><h3>Akgün — İlişki türlerine göre kayıt sayısı</h3><ol id="stats-category" class="bar-list"></ol></section>
-        <section class="card stats-card"><h3>En çok merkezde kaydı olan sahâbîler (Akgün + İstidrak)</h3><ol id="stats-people" class="people-list"></ol></section>
-        <section class="card stats-card"><h3>İstidrak — Bölge Dağılımı</h3><ol id="stats-istidrak-centers" class="bar-list"></ol></section>
-        <section class="card stats-card"><h3>İstidrak — Klasik Kaynak Dağılımı <small>(bir kayıt birden çok kaynağa dayanabilir; toplam kayıt sayısından büyük olabilir)</small></h3><ol id="stats-istidrak-sources" class="bar-list"></ol></section>
+        <section class="card stats-card"><h3>En çok kaydı olan 15 merkez</h3><ol id="stats-city" class="bar-list"></ol></section>
+        <section class="card stats-card"><h3>En çok merkezde kaydı olan sahâbîler</h3><ol id="stats-people" class="people-list"></ol></section>
       </div>
     </section>
     <section id="metodoloji" hidden aria-labelledby="meth-title">
@@ -898,56 +894,49 @@ function renderStats() {
   const multiCityCount = [...allPeopleMap.values()].filter(s => s.size >= 2).length;
   const vefatTotal = RAW_DATA.filter(r => r[5] === 'Vefat / Şehadet').length + istidrakRecords.filter(r => r.category === 'Vefat / Şehadet').length;
   const totalAll = RAW_DATA.length + istidrakRecords.length;
-  const istPct = Math.round((istidrakRecords.length / totalAll) * 1000) / 10;
+  const baseName = s => String(s).replace(/\s*\(\d+\)\s*$/, '').trim();
+  const uniquePeople = new Set([...RAW_DATA.map(r => baseName(r[0])), ...istidrakRecords.map(r => baseName(r.name))]).size;
 
   if ($('stats-kpis')) {
     $('stats-kpis').innerHTML = [
       [format(totalAll), 'Toplam Sahâbî–Yer Kaydı'],
-      [format(allPeopleMap.size), 'Benzersiz Sahâbî Adı'],
+      [format(uniquePeople), 'Tekil Sahâbî'],
       [format(multiCityCount), `Çok Merkezli Sahâbî (2+ yer)`],
       [format(vefatTotal), 'Vefat / Şehadet Kaydı'],
-      [`%${istPct}`, `İstidrak Katkısı (${format(istidrakRecords.length)} kayıt)`],
+      [format(new Set([...RAW_DATA.map(r => r[1]), ...istidrakRecords.map(r => r.place)]).size), 'Merkez / Şehir'],
     ].map(([val, lbl]) => `<div class="stats-kpi"><strong>${val}</strong><span>${lbl}</span></div>`).join('');
   }
 
-  // 2. Region Comparison SVG (Akgün vs İstidrak)
+  // 2. Region distribution SVG (combined)
   if ($('stats-region-svg')) {
     const regStats = new Map();
-    for (const r of RAW_DATA) {
-      if (!regStats.has(r[4])) regStats.set(r[4], { a: 0, i: 0 });
-      regStats.get(r[4]).a++;
-    }
-    for (const r of istidrakRecords) {
-      const reg = r.region || '4. Irâk';
-      if (!regStats.has(reg)) regStats.set(reg, { a: 0, i: 0 });
-      regStats.get(reg).i++;
-    }
-    const rows = [...regStats.entries()].sort((x, y) => (y[1].a + y[1].i) - (x[1].a + x[1].i));
-    const maxTot = Math.max(1, ...rows.map(([, v]) => v.a + v.i));
-    const rowH = 26, leftW = 145, barW = 240, svgH = rows.length * rowH + 30;
+    const addReg = (reg, name) => {
+      if (!regStats.has(reg)) regStats.set(reg, { n: 0, p: new Set() });
+      const v = regStats.get(reg); v.n++; v.p.add(baseName(name));
+    };
+    for (const r of RAW_DATA) addReg(r[4], r[0]);
+    for (const r of istidrakRecords) addReg(r.region || '4. Irâk', r.name);
+    const rows = [...regStats.entries()].sort((x, y) => y[1].n - x[1].n);
+    const maxTot = Math.max(1, ...rows.map(([, v]) => v.n));
+    const rowH = 26, leftW = 185, barW = 220, svgH = rows.length * rowH + 10;
     const bars = rows.map(([reg, v], idx) => {
       const y = idx * rowH + 6;
-      const wA = (v.a / maxTot) * barW;
-      const wI = (v.i / maxTot) * barW;
+      const w = (v.n / maxTot) * barW;
       return `<g>
-        <text x="${leftW - 8}" y="${y + 13}" text-anchor="end" font-size="11" fill="#1e293b">${escapeHtml(regionLabel(reg).slice(0, 22))}</text>
-        <rect x="${leftW}" y="${y + 2}" width="${wA.toFixed(1)}" height="14" rx="2" fill="#204437"></rect>
-        <rect x="${(leftW + wA).toFixed(1)}" y="${y + 2}" width="${wI.toFixed(1)}" height="14" rx="2" fill="#d97706"></rect>
-        <text x="${(leftW + wA + wI + 6).toFixed(1)}" y="${y + 13}" font-size="10.5" fill="#475569">${format(v.a)} + ${format(v.i)}</text>
+        <text x="${leftW - 8}" y="${y + 13}" text-anchor="end" font-size="11" fill="#1e293b">${escapeHtml(regionLabel(reg).slice(0, 32))}</text>
+        <rect x="${leftW}" y="${y + 2}" width="${w.toFixed(1)}" height="14" rx="2" fill="#204437"></rect>
+        <text x="${(leftW + w + 6).toFixed(1)}" y="${y + 13}" font-size="10.5" fill="#475569">${format(v.n)} · ${format(v.p.size)}</text>
       </g>`;
     }).join('');
-    $('stats-region-svg').innerHTML = `<svg viewBox="0 0 470 ${svgH}" width="100%" aria-label="Bölgelere Göre Akgün ve İstidrak Dağılımı">${bars}
-      <g transform="translate(${leftW}, ${svgH - 14})">
-        <rect x="0" y="0" width="10" height="10" rx="2" fill="#204437"></rect><text x="14" y="9" font-size="10.5" fill="#334155">Akgün</text>
-        <rect x="70" y="0" width="10" height="10" rx="2" fill="#d97706"></rect><text x="84" y="9" font-size="10.5" fill="#334155">İstidrak</text>
-      </g></svg>`;
+    $('stats-region-svg').innerHTML = `<svg viewBox="0 0 480 ${svgH}" width="100%" aria-label="Bölgelere Göre Dağılım">${bars}</svg>`;
   }
 
   // 3. Category Breakdown SVG (Combined)
   if ($('stats-category-svg')) {
     const catMap = new Map();
-    for (const r of RAW_DATA) catMap.set(r[5], (catMap.get(r[5]) || 0) + 1);
-    for (const r of istidrakRecords) catMap.set(r.category || 'İstidrak', (catMap.get(r.category || 'İstidrak') || 0) + 1);
+    const catName = c => ({ 'İdare / Görev': 'Valilik / Görev', 'Diğer': 'Diğer / Belirtilmemiş', 'Belirtilmemiş': 'Diğer / Belirtilmemiş', 'Türbe / Rivayet': 'Diğer / Belirtilmemiş', 'İstidrak': 'Diğer / Belirtilmemiş' })[c || 'İstidrak'] || c;
+    for (const r of RAW_DATA) catMap.set(catName(r[5]), (catMap.get(catName(r[5])) || 0) + 1);
+    for (const r of istidrakRecords) catMap.set(catName(r.category), (catMap.get(catName(r.category)) || 0) + 1);
     const cats = [...catMap.entries()].sort((a, b) => b[1] - a[1]);
     const maxC = Math.max(1, ...cats.map(([, c]) => c));
     const rowH = 26, leftW = 135, barW = 240, svgH = cats.length * rowH + 10;
@@ -968,24 +957,11 @@ function renderStats() {
   for (const r of RAW_DATA) combCityCounts.set(r[1], (combCityCounts.get(r[1]) || 0) + 1);
   for (const r of istidrakRecords) combCityCounts.set(r.place, (combCityCounts.get(r.place) || 0) + 1);
   barList('stats-city', [...combCityCounts.entries()].sort(byCount).slice(0, 15));
-  barList('stats-region', orderedRegions.map(([name, count]) => [regionLabel(name), count]).sort((a, b) => b[1] - a[1]));
-  barList('stats-category', rankedCategories);
 
   const ranked = [...allPeopleMap.entries()].map(([name, s]) => [name, s.size]).sort(byCount);
   $('stats-people').innerHTML = ranked.slice(0, 15).map(([name, count]) =>
     `<li>${personButton(name)}<small>${format(count)} merkez</small></li>`).join('');
 
-  const istRegs = [...istidrakRecords.reduce((m, r) => m.set(r.region || 'Diğer', (m.get(r.region || 'Diğer') || 0) + 1), new Map()).entries()].sort((a, b) => b[1] - a[1]);
-  barList('stats-istidrak-centers', istRegs.map(([k, v]) => [regionLabel(k), v]));
-  const srcText = r => Array.isArray(r.sources) ? r.sources.join('; ') : (r.sources || '');
-  const srcCounts = [
-    ['İbn Hacer, el-İsâbe', istidrakRecords.filter(r => srcText(r).includes('İsâbe')).length],
-    ['İbnü’l-Esîr, Üsdü’l-gâbe', istidrakRecords.filter(r => srcText(r).includes('Üsdü') || srcText(r).includes('Gâbe')).length],
-    ['İbn Abdülber, el-İstî‘âb', istidrakRecords.filter(r => srcText(r).includes('İstî') || srcText(r).includes('Abdilber')).length],
-    ['İbn Sa‘d, et-Tabakât', istidrakRecords.filter(r => srcText(r).includes('Tabakât')).length],
-    ['İbn Asâkir / Belâzürî / Diğer', istidrakRecords.filter(r => !/(İsâbe|Üsdü|Gâbe|İstî|Abdilber|Tabakât)/.test(srcText(r))).length],
-  ];
-  barList('stats-istidrak-sources', srcCounts);
 }
 
 function downloadCsv(rows, filename) {
