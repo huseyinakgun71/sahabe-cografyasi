@@ -16,8 +16,8 @@ Atlas, Hüseyin Akgün'ün *Sahâbe Coğrafyası* adlı yüksek lisans tezinin (
 ## Neler var?
 
 - **Akgün kayıtları:** Tezdeki 1.768 sahâbî–yer kaydı.
-- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.417 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir.
-- Toplam 218 merkez/şehir, 3.185 kayıt.
+- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.420 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir.
+- Toplam 218 merkez/şehir, 3.188 kayıt.
 - Coğrafi atlas (harita), Sahâbe dizini, istatistikler ve metodoloji sayfaları.
 - Şehir arama, harf ve yazar (Akgün / istidrâk) süzgeçleri, kayıtları CSV olarak dışa aktarma.
 
@@ -43,14 +43,16 @@ Dosyada üç veri bloğu bulunur:
 
 ## Kaynaklar ve yöntem
 
-İstidrâk kayıtları yalnızca şu eserlerin yüklenen metinlerinden çıkarılmıştır:
+İstidrâk kayıtlarının büyük bölümü şu dört eserin yüklenen neşirlerinden çıkarılmıştır:
 
 - İbn Hacer el-Askalânî, *el-İsâbe fî temyîzi’s-sahâbe*
-- İbn Abdülber, *el-İstî‘âb fî ma‘rifeti’l-ashâb*
-- İbnü’l-Esîr, *Üsdü’l-gâbe fî ma‘rifeti’s-sahâbe*
+- İbn Abdülber, *el-İstî‘âb fî ma‘rifeti’l-ashâb* (Türkî neşri)
+- İbnü’l-Esîr, *Üsdü’l-gâbe fî ma‘rifeti’s-sahâbe* (Rifâî neşri)
 - İbn Sa‘d, *et-Tabakâtü’l-kübrâ* (thk. Ali Muhammed Ömer, Mektebetü’l-Hancî, 1421/2001)
 
-Bir kaydın eklenebilmesi için kaynaktaki ibarenin, sahâbînin o yere gittiğini veya orada bulunduğunu göstermesi gerekir. el-İsâbe'de sahâbîlik bakımından 3. ve 4. kısımda anılan kişiler kapsama alınmamıştır. Akgün kayıtlarıyla çakışan istidrâk kayıtları, aynı kişi ve aynı yer için tekrar edilmemiş; yazım farkı olanlar Akgün'deki ad yazımıyla eşitlenmiştir. Tezdeki kayıtlara dokunulmamıştır.
+Akgün'ün tezinde bu dört eserin dışında da kaynaklar kullanıldığı için, bu boşluğu kapatmak üzere Şâmile'den ayrıca şu eserler taranmıştır: Halîfe b. Hayyât (*et-Tabakât*), İbn Yûnus (*Târîhu Mısr*), Belâzürî (*Fütûhu'l-büldân*), Taberî (*Târîhu'r-rusül ve'l-mülûk*), Hamza es-Sehmî (*Târîhu Cürcân*), Ebû Nuaym (*Târîhu Isbehân*), İbn Hibbân (*Meşâhîru ulemâi'l-emsâr*), Ebü'l-Arab et-Temîmî (*Tabakâtü ulemâi İfrîkıyye*), el-Hatîb el-Bağdâdî ve İbn Asâkir (*Târîhu Dımaşk*). Bu eserlerden alınan kayıtların sayfa göstergesi Şâmile'deki neşre göredir.
+
+Bir kaydın eklenebilmesi için kaynaktaki ibarenin, sahâbînin o yere gittiğini veya orada bulunduğunu göstermesi gerekir. el-İsâbe'de sahâbîlik bakımından 3. ve 4. kısımda anılan kişiler kapsama alınmamıştır. Akgün kayıtlarıyla çakışan istidrâk kayıtları, aynı kişi ve aynı yer için tekrar edilmemiş; yazım farkı olanlar Akgün'deki ad yazımıyla eşitlenmiştir. Tezdeki kayıtlara dokunulmamıştır. Eski kayıtların bir kısmında "not" ve "kaynak kontrolü" alanları, kaydın kendi kategori, yer ve atfından türetilen kısa ifadelerle doldurulmuştur; bu ifadeler ek bir bilgi içermez.
 
 Adlar TDV İslâm Ansiklopedisi imlâsına, kaynak gösterimleri İSNAD Atıf Sistemi'nin 2. edisyonuna göre düzenlenmiştir.
 
