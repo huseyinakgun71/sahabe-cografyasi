@@ -475,6 +475,29 @@ const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => (
 ));
 const normalize = value => String(value ?? '').toLocaleLowerCase('tr').normalize('NFD')
   .replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/['‘’ʼʿ]/g, '').replace(/\s+/g, ' ').trim();
+// Arama için ayrı normalleştirme: anahtar/dosya adı üreten normalize() değişmeden kalır.
+const searchKey = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('tr').normalize('NFD')
+  .replace(/\p{M}/gu, '').replace(/ı/g, 'i')
+  .replace(/\u0640/g, '')                                   // tatvîl
+  .replace(/[\u0671\u0672\u0673\u0675]/g, '\u0627')        // ٱ ve diğer elif biçimleri → ا
+  .replace(/\u0629/g, '\u0647')                             // ة → ه
+  .replace(/[\u0649\u06CC\u064A]/g, '\u064A')               // ى / Farsça ی → ي
+  .replace(/\u06A9/g, '\u0643')                             // Farsça ک → ك
+  .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+  .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+  .replace(/['‘’‛ʼʾʿ`´′]/g, '')                            // kesme, ayn, hemze işaretleri
+  .replace(/[-‐‑‒–—]/g, '')                                 // el-İsâbe → elisabe
+  .replace(/[،؛؟«»"“”(),;:!?]/g, ' ')
+  .replace(/\s+/g, ' ').trim();
+const searchTokens = query => searchKey(query).split(' ').filter(Boolean);
+// Her kelime metinde geçmeli (sıra serbest); "عبدالله" ~ "عبد الله" için boşluksuz karşılaştırma da yapılır.
+const matchesSearch = (text, tokens) => {
+  if (!tokens.length) return true;
+  const spaced = searchKey(text);
+  let compact = null;
+  return tokens.every(t => spaced.includes(t) ||
+    (t.length >= 4 && (compact ??= spaced.replace(/ /g, '')).includes(t)));
+};
 const sortName = value => value.replace(/[âîûÂÎÛ]/g, ch => (
   { â: 'a', î: 'i', û: 'u', Â: 'A', Î: 'İ', Û: 'U' }[ch]
 )).replace(/['‘’ʼʿ]/g, '');
@@ -691,8 +714,8 @@ function renderCityDetail() {
 }
 
 function renderCityBrowser() {
-  const query = normalize($('city-search').value);
-  const available = cities.filter(city => (!state.region || city.region === state.region) && normalize(city.name).includes(query));
+  const query = searchTokens($('city-search').value);
+  const available = cities.filter(city => (!state.region || city.region === state.region) && matchesSearch(city.name, query));
   const letters = [...new Set(available.map(city => letter(city.name)))].sort(collator.compare);
   if (!letters.includes(state.letter)) state.letter = '';
   $('alphabet').innerHTML = ['', ...letters].map(char =>
@@ -717,7 +740,7 @@ function chooseCity(city) {
 
 function directoryEntries() {
   const [query, region, place, category, author] = directoryFields.map(field => field.value);
-  const search = normalize(query);
+  const search = searchTokens(query);
   return directoryPersonEntries.flatMap(entry => {
     const entryPlaces = entry.places || [entry.place];
     const entryRegions = entry.regions || [centers.get(entry.place)?.region].filter(Boolean);
@@ -730,8 +753,8 @@ function directoryEntries() {
       (!region || (item.region || centers.get(item.place)?.region) === region));
     if (!atlasRows.length && !istidrak.length) return [];
     const queryText = [
-      arabicData[entry.name]?.[0] || '', ...entryPlaces, entry.name, ...atlasRows.flat(), ...istidrak.flatMap(item => [item.name, item.place, item.page, item.codes, item.other?.text, ...item.evidence.flat()])];
-    if (search && !normalize(queryText.join(' ')).includes(search)) return [];
+      arabicData[entry.name]?.[0] || '', ...entryPlaces, entry.name, ...atlasRows.flat(), ...istidrak.flatMap(item => [item.name, item.ar, item.place, item.note, item.sources, ...(item.evidence || []).flat()])];
+    if (search.length && !matchesSearch(queryText.join(' '), search)) return [];
     const matched = new Set([...atlasRows.map(r => r[1]), ...istidrak.map(r => r.place)]);
     const first = place || entryPlaces.find(p => matched.has(p)) || entryPlaces[0];
     const lead = [first, ...entryPlaces.filter(p => p !== first)];
