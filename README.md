@@ -15,31 +15,38 @@ Atlas, Hüseyin Akgün'ün *Sahâbe Coğrafyası* adlı yüksek lisans tezinin (
 
 ## Neler var?
 
-- **Akgün kayıtları:** Tezdeki 1.768 sahâbî–yer kaydı.
-- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.420 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir.
-- Toplam 218 merkez/şehir, 3.188 kayıt.
+- **Akgün kayıtları:** Tezdeki 1.788 sahâbî–yer kaydı (1.153 tekil sahâbî).
+- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.406 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir. Bu kayıtlar 1.155 sahâbîye aittir; bunların 851'i Akgün'ün veri tabanında hiç bulunmaz, 304'ü ise Akgün'de bulunup yeni yer bilgisi eklenen kişilerdir.
+- Toplam 222 merkez/şehir, 3.194 kayıt, 2.004 tekil sahâbî.
 - Coğrafi atlas (harita), Sahâbe dizini, istatistikler ve metodoloji sayfaları.
-- Şehir arama, harf ve yazar (Akgün / istidrâk) süzgeçleri, kayıtları CSV olarak dışa aktarma.
+- Şehir arama, bölge, merkez, ilişki türü ve kaynak (Tümü / Yalnızca Akgün / Yalnızca istidrâk) süzgeçleri, sahâbî adı, tarihî ibare veya kaynak üzerinden dizinde arama, kayıtları CSV olarak dışa aktarma (tüm veri veya seçilen merkez).
+- Bir sahâbînin gittiği yerleri haritada gösterme.
 
 Mekke ve Medine, kayıt sayısının çokluğu nedeniyle istidrâk kapsamının dışında tutulmuştur.
 
 ## Nasıl kullanılır?
 
-Kurulum gerekmez. `sahabe_cografyasi_dijital_atlas.html` dosyasını bir tarayıcıda açmak yeterlidir. Dosya tek parçadır; veriler, harita zemini ve kod içine gömülüdür, internet bağlantısı gerekmez.
+Kurulum gerekmez. `index.html` dosyasını bir tarayıcıda açmak yeterlidir. Dosya tek parçadır; veriler, harita zemini ve kod içine gömülüdür, internet bağlantısı gerekmez.
 
 `istidrak_eklenen_kayitlar.md` dosyası, istidrâk kayıtlarının nasıl eklendiğini, hangi düzeltmelerin yapıldığını ve her aşamadaki kontrolleri adım adım gösteren çalışma günlüğüdür.
 
 ## Veri yapısı
 
-Dosyada üç veri bloğu bulunur:
+Dosyada dört veri bloğu bulunur:
 
 | Blok | İçerik |
 |---|---|
 | `RAW_DATA` | Akgün kayıtları: `[ad, yer, not, kaynak, bölge, ilişki türü]` |
-| `istidrak-data` | İstidrâk kayıtları: ad, Arapça ad, yer, bölge, ilişki türü, kaynaklar, Arapça ibare ve atıf |
-| `arabic-data` | Sahâbî adlarının Arapça yazılışı |
+| `istidrak-data` | İstidrâk kayıtları: `id`, `name`, `ar`, `place`, `region`, `category`, `note`, `sources`, `evidence` (Arapça ibare ve atıf), `shamela`, `verificationNote`, `existingInAkgun` |
+| `arabic-data` | Sahâbî adlarının Arapça yazılışı (2.252 ad) |
+| `land-data` | Haritanın kara zemini (TopoJSON); merkez koordinatları `CITY_COORDS` içindedir |
 
-İlişki türleri: Fetih / Gaza, Yerleşim / İkamet, Vefat / Şehadet, Hicret, Nisbe / Sayılma, Ziyaret / Sefer, Valilik / Görev ve İstidrâk.
+İlişki türleri:
+
+- **Akgün kayıtlarında:** Yerleşim / İkamet, Fetih / Gaza, Vefat / Şehadet, Ziyaret / Sefer, Nisbe / Sayılma, İdare / Görev, Türbe / Rivayet, Defin, Diğer ve Belirtilmemiş.
+- **İstidrâk kayıtlarında:** Fetih / Gaza, Vefat / Şehadet, Yerleşim / İkamet, Nisbe / Sayılma, Hicret, Ziyaret / Sefer, İdare / Görev, Defin, Diğer ve İstidrâk (yerin hangi ilişkiyle anıldığı kaynaktan belirlenemeyen kayıtlar).
+
+Bölgeler on bir başlık altında toplanır: Arap Yarımadası, Kuzey Afrika, Şam, Irak, Anadolu, Akdeniz Adaları, Azerbaycan–Ermenistan, İran, Horasân ve Mâverâünnehr, Hindistan ve Sind, Çin.
 
 ## Kaynaklar ve yöntem
 
@@ -50,7 +57,7 @@ Dosyada üç veri bloğu bulunur:
 - İbnü’l-Esîr, *Üsdü’l-gâbe fî ma‘rifeti’s-sahâbe* (Rifâî neşri)
 - İbn Sa‘d, *et-Tabakâtü’l-kübrâ* (thk. Ali Muhammed Ömer, Mektebetü’l-Hancî, 1421/2001)
 
-Akgün'ün tezinde bu dört eserin dışında da kaynaklar kullanıldığı için, bu boşluğu kapatmak üzere Şâmile'den ayrıca şu eserler taranmıştır: Halîfe b. Hayyât (*et-Tabakât*), İbn Yûnus (*Târîhu Mısr*), Belâzürî (*Fütûhu'l-büldân*), Taberî (*Târîhu'r-rusül ve'l-mülûk*), Hamza es-Sehmî (*Târîhu Cürcân*), Ebû Nuaym (*Târîhu Isbehân*), İbn Hibbân (*Meşâhîru ulemâi'l-emsâr*), Ebü'l-Arab et-Temîmî (*Tabakâtü ulemâi İfrîkıyye*), el-Hatîb el-Bağdâdî ve İbn Asâkir (*Târîhu Dımaşk*). Bu eserlerden alınan kayıtların sayfa göstergesi Şâmile'deki neşre göredir.
+Akgün'ün tezinde bu dört eserin dışında da kaynaklar kullanıldığı için, bu boşluğu kapatmak üzere Şâmile'den ayrıca başka eserler taranmıştır. Bunlardan kayıt alınan başlıca eserler şunlardır: Halîfe b. Hayyât (*et-Tabakât*, *et-Târîh*), el-Hatîb el-Bağdâdî (*Târîhu Bağdâd*), İbn Asâkir (*Târîhu Dımaşk*), İbn Hibbân (*Meşâhîru ulemâi’l-emsâr*), İbn Abdülhakem (*Fütûhu Mısr ve’l-Mağrib*), Belâzürî (*Fütûhu’l-büldân*, *Ensâbü’l-eşrâf*) ve Taberî (*Târîhu’r-rusül ve’l-mülûk*). Bunların yanında az sayıda kayıt; Ebû Nuaym, Yâkūt el-Hamevî, İbn Kesîr, ez-Zehebî, es-Süyûtî ve diğer bazı eserlerden alınmıştır. Bu eserlerden alınan kayıtların sayfa göstergesi Şâmile'deki neşre göredir.
 
 Bir kaydın eklenebilmesi için kaynaktaki ibarenin, sahâbînin o yere gittiğini veya orada bulunduğunu göstermesi gerekir. el-İsâbe'de sahâbîlik bakımından 3. ve 4. kısımda anılan kişiler kapsama alınmamıştır. Akgün kayıtlarıyla çakışan istidrâk kayıtları, aynı kişi ve aynı yer için tekrar edilmemiş; yazım farkı olanlar Akgün'deki ad yazımıyla eşitlenmiştir. Tezdeki kayıtlara dokunulmamıştır. Eski kayıtların bir kısmında "not" ve "kaynak kontrolü" alanları, kaydın kendi kategori, yer ve atfından türetilen kısa ifadelerle doldurulmuştur; bu ifadeler ek bir bilgi içermez.
 
