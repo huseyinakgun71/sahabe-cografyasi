@@ -15,9 +15,9 @@ Atlas, Hüseyin Akgün'ün *Sahâbe Coğrafyası* adlı yüksek lisans tezinin (
 
 ## Neler var?
 
-- **Akgün kayıtları:** Tezdeki 1.775 sahâbî–yer kaydı (1.147 tekil sahâbî).
+- **Akgün kayıtları:** Tezdeki 1.774 sahâbî–yer kaydı (1.147 tekil sahâbî).
 - **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.381 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir. Bu kayıtlar 1.142 sahâbîye aittir; bunların 844'ü Akgün'ün veri tabanında hiç bulunmaz, 298'i ise Akgün'de bulunup yeni yer bilgisi eklenen kişilerdir.
-- Toplam 218 merkez/şehir, 3.156 kayıt, 1.991 tekil sahâbî.
+- Toplam 217 merkez/şehir, 3.155 kayıt, 1.991 tekil sahâbî.
 - Coğrafi atlas (harita), Sahâbe dizini, istatistikler ve metodoloji sayfaları. Haritada genel görünüm, Anadolu odağı ve yakınlaştırma/uzaklaştırma vardır; bazı merkezler için kısa açıklama notları gösterilir.
 - Şehir arama (Arapça merkez adlarıyla da), bölge, merkez, ilişki türü ve kaynak (Tümü / Yalnızca Akgün / Yalnızca istidrâk) süzgeçleri, sahâbî adı, tarihî ibare veya kaynak üzerinden dizinde arama, kayıtları CSV olarak dışa aktarma (tüm veri veya o anki süzgece uyan kayıtlar).
 - Bir sahâbînin gittiği yerleri haritada gösterme.
@@ -28,7 +28,7 @@ Mekke ve Medine, kayıt sayısının çokluğu nedeniyle istidrâk kapsamının 
 
 Kurulum gerekmez. `index.html` dosyasını bir tarayıcıda açmak yeterlidir. Dosya tek parçadır; veriler, harita zemini ve kod içine gömülüdür, internet bağlantısı gerekmez; yalnızca "Google Harita'da Aç" bağlantısı çevrimiçi bir harita açar.
 
-`sahabe_cografyasi.kml` dosyası, 218 merkezi Google Earth veya Google My Maps'te açmak için hazırlanmış KML dışa aktarımıdır. Merkez koordinatları ve sayılar `index.html` ile aynıdır; birini güncellerken ötekini de güncelleyin.
+`sahabe_cografyasi.kml` dosyası, 217 merkezi Google Earth veya Google My Maps'te açmak için hazırlanmış KML dışa aktarımıdır. Merkez koordinatları ve sayılar `index.html` ile aynıdır; birini güncellerken ötekini de güncelleyin.
 
 `istidrak_eklenen_kayitlar.md` dosyası, istidrâk kayıtlarının nasıl eklendiğini, hangi düzeltmelerin yapıldığını ve her aşamadaki kontrolleri adım adım gösteren çalışma günlüğüdür.
 
@@ -40,8 +40,8 @@ Dosyada dört veri bloğu ve kod içinde iki yardımcı tablo bulunur:
 |---|---|
 | `RAW_DATA` | Akgün kayıtları: `[ad, yer, not, kaynak, bölge, ilişki türü]` |
 | `istidrak-data` | İstidrâk kayıtları: `id`, `name`, `ar`, `place`, `region`, `category`, `note`, `sources`, `evidence` (Arapça ibare ve atıf), `shamela`, `verificationNote`, `existingInAkgun` |
-| `arabic-data` | Sahâbî adlarının Arapça yazılışı (2.250 ad) |
-| `land-data` | Haritanın kara zemini (TopoJSON); merkez koordinatları `CITY_COORDS` (218 merkez) içindedir |
+| `arabic-data` | Sahâbî adlarının Arapça yazılışı (2.249 ad) |
+| `land-data` | Haritanın kara zemini (TopoJSON); merkez koordinatları `CITY_COORDS` (217 merkez) içindedir |
 
 Merkezlerin Arapça adları `CITY_AR`, merkez açıklama notları `CITY_NOTES` tablosunda tutulur.
 
