@@ -15,31 +15,33 @@ Atlas, Hüseyin Akgün'ün *Sahâbe Coğrafyası* adlı yüksek lisans tezinin (
 
 ## Neler var?
 
-- **Akgün kayıtları:** Tezdeki 1.788 sahâbî–yer kaydı (1.153 tekil sahâbî).
-- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.406 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir. Bu kayıtlar 1.155 sahâbîye aittir; bunların 851'i Akgün'ün veri tabanında hiç bulunmaz, 304'ü ise Akgün'de bulunup yeni yer bilgisi eklenen kişilerdir.
-- Toplam 222 merkez/şehir, 3.194 kayıt, 2.004 tekil sahâbî.
-- Coğrafi atlas (harita), Sahâbe dizini, istatistikler ve metodoloji sayfaları.
-- Şehir arama, bölge, merkez, ilişki türü ve kaynak (Tümü / Yalnızca Akgün / Yalnızca istidrâk) süzgeçleri, sahâbî adı, tarihî ibare veya kaynak üzerinden dizinde arama, kayıtları CSV olarak dışa aktarma (tüm veri veya seçilen merkez).
+- **Akgün kayıtları:** Tezdeki 1.781 sahâbî–yer kaydı (1.149 tekil sahâbî).
+- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.382 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir. Bu kayıtlar 1.144 sahâbîye aittir; bunların 844'ü Akgün'ün veri tabanında hiç bulunmaz, 300'ü ise Akgün'de bulunup yeni yer bilgisi eklenen kişilerdir.
+- Toplam 219 merkez/şehir, 3.163 kayıt, 1.993 tekil sahâbî.
+- Coğrafi atlas (harita), Sahâbe dizini, istatistikler ve metodoloji sayfaları. Haritada genel görünüm, Anadolu odağı ve yakınlaştırma/uzaklaştırma vardır; bazı merkezler için kısa açıklama notları gösterilir.
+- Şehir arama (Arapça merkez adlarıyla da), bölge, merkez, ilişki türü ve kaynak (Tümü / Yalnızca Akgün / Yalnızca istidrâk) süzgeçleri, sahâbî adı, tarihî ibare veya kaynak üzerinden dizinde arama, kayıtları CSV olarak dışa aktarma (tüm veri veya o anki süzgece uyan kayıtlar).
 - Bir sahâbînin gittiği yerleri haritada gösterme.
 
-Mekke ve Medine, kayıt sayısının çokluğu nedeniyle istidrâk kapsamının dışında tutulmuştur.
+Mekke ve Medine, kayıt sayısının çokluğu nedeniyle istidrâk kapsamının dışında tutulmuştur; bu iki yer veri kümesinde merkez olarak da yer almaz.
 
 ## Nasıl kullanılır?
 
-Kurulum gerekmez. `index.html` dosyasını bir tarayıcıda açmak yeterlidir. Dosya tek parçadır; veriler, harita zemini ve kod içine gömülüdür, internet bağlantısı gerekmez.
+Kurulum gerekmez. `index.html` dosyasını bir tarayıcıda açmak yeterlidir. Dosya tek parçadır; veriler, harita zemini ve kod içine gömülüdür, internet bağlantısı gerekmez; yalnızca "Google Harita'da Aç" bağlantısı çevrimiçi bir harita açar.
 
 `istidrak_eklenen_kayitlar.md` dosyası, istidrâk kayıtlarının nasıl eklendiğini, hangi düzeltmelerin yapıldığını ve her aşamadaki kontrolleri adım adım gösteren çalışma günlüğüdür.
 
 ## Veri yapısı
 
-Dosyada dört veri bloğu bulunur:
+Dosyada dört veri bloğu ve kod içinde iki yardımcı tablo bulunur:
 
 | Blok | İçerik |
 |---|---|
 | `RAW_DATA` | Akgün kayıtları: `[ad, yer, not, kaynak, bölge, ilişki türü]` |
 | `istidrak-data` | İstidrâk kayıtları: `id`, `name`, `ar`, `place`, `region`, `category`, `note`, `sources`, `evidence` (Arapça ibare ve atıf), `shamela`, `verificationNote`, `existingInAkgun` |
-| `arabic-data` | Sahâbî adlarının Arapça yazılışı (2.252 ad) |
-| `land-data` | Haritanın kara zemini (TopoJSON); merkez koordinatları `CITY_COORDS` içindedir |
+| `arabic-data` | Sahâbî adlarının Arapça yazılışı (2.250 ad) |
+| `land-data` | Haritanın kara zemini (TopoJSON); merkez koordinatları `CITY_COORDS` (219 merkez) içindedir |
+
+Merkezlerin Arapça adları `CITY_AR`, merkez açıklama notları `CITY_NOTES` tablosunda tutulur.
 
 İlişki türleri:
 
