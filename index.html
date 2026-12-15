@@ -263,6 +263,18 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 .stats-chart-card h3 { margin-bottom: 10px; }
 .profile-actions { display: flex; gap: 8px; align-items: center; }
 
+
+/* Google My Maps entegrasyonu */
+.button-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none; white-space: nowrap; }
+.gmap-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gmap-card { overflow: hidden; }
+.gmap-frame-wrap { position: relative; width: 100%; height: clamp(460px, 68vh, 720px); background: #e2ece9; }
+.gmap-iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gmap-caption { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 11px 15px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .gmap-frame-wrap { height: 520px; }
+}
+
 </style>
 </head>
 <body>
@@ -272,6 +284,7 @@ th[aria-sort=descending] button::after { content: " ↓"; }
       <a href="#atlas" class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Sahâbe Coğrafyası<small>Dijital atlas ve dizin</small></span></a>
       <nav aria-label="Sayfalar">
         <a href="#atlas" aria-current="page">Coğrafi atlas</a>
+        <a href="#google-harita">Google Harita</a>
         <a href="#dizin">Sahâbe dizini</a>
         <a href="#istatistik">İstatistikler</a>
                 <a href="#metodoloji">Metodoloji &amp; Analiz</a>
@@ -310,6 +323,7 @@ th[aria-sort=descending] button::after { content: " ↓"; }
             <div class="controls">
               <button id="map-overview" class="button" aria-pressed="true">Genel görünüm</button>
               <button id="map-anatolia" class="button" aria-pressed="false">Anadolu’ya odaklan</button>
+              <a class="button button-link" href="https://www.google.com/maps/d/viewer?mid=13Yrgk1wr2_8JjSVdjLHP4K25Iw0TXXU&amp;hl=tr" target="_blank" rel="noopener noreferrer">Google Harita’da Aç <span aria-hidden="true">↗</span></a>
             </div>
             <div class="controls zoom" aria-label="Harita yakınlığı">
               <button id="zoom-out" class="button" aria-label="Uzaklaştır">−</button>
@@ -345,6 +359,27 @@ th[aria-sort=descending] button::after { content: " ↓"; }
         <div id="alphabet" class="alphabet" aria-label="Merkez adının baş harfi"></div>
         <div id="city-grid" class="city-grid"></div>
       </section>
+    </section>
+    <section id="google-harita" hidden aria-labelledby="gmap-title">
+      <div class="section-head">
+        <div>
+          <h2 id="gmap-title" tabindex="-1">Google Harita görünümü</h2>
+          <p>219 tarihî merkezi ve 10 bölge katmanını uydu/yol haritası üzerinde etkileşimli olarak inceleyin.</p>
+        </div>
+        <div class="gmap-actions">
+          <a class="button primary button-link" href="https://www.google.com/maps/d/viewer?mid=13Yrgk1wr2_8JjSVdjLHP4K25Iw0TXXU&amp;hl=tr" target="_blank" rel="noopener noreferrer">Google Harita’da Tam Ekran Aç <span aria-hidden="true">↗</span></a>
+          <a class="button button-link" href="sahabe_cografyasi.kml" download>KML indir <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="card gmap-card">
+        <div class="gmap-frame-wrap">
+          <iframe class="gmap-iframe" title="Sahâbe Coğrafyası — Google My Maps" src="https://www.google.com/maps/d/embed?mid=13Yrgk1wr2_8JjSVdjLHP4K25Iw0TXXU&amp;hl=tr" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <figcaption class="gmap-caption">
+          <span>Sol üstteki katman simgesinden bölgeleri açıp kapatabilir, işaretçilere tıklayarak o merkeze ait sahâbî kayıtlarını okuyabilirsiniz.</span>
+          <span>Kaynak: Akgün &amp; İstidrak (3.163 kayıt)</span>
+        </figcaption>
+      </figure>
     </section>
     <section id="dizin" hidden aria-labelledby="directory-title">
       <div class="section-head"><div><h2 id="directory-title" tabindex="-1">Sahâbe dizini</h2><p>Şahıs adı, tarihî ibare veya kaynak üzerinden arayın. Ayrıntılar için şahıs adına tıklayın.</p></div></div>
