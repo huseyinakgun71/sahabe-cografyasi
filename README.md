@@ -16,8 +16,8 @@ Atlas, Hüseyin Akgün'ün *Sahâbe Coğrafyası* adlı yüksek lisans tezinin (
 ## Neler var?
 
 - **Akgün kayıtları:** Tezdeki 1.781 sahâbî–yer kaydı (1.149 tekil sahâbî).
-- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.382 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir. Bu kayıtlar 1.144 sahâbîye aittir; bunların 844'ü Akgün'ün veri tabanında hiç bulunmaz, 300'ü ise Akgün'de bulunup yeni yer bilgisi eklenen kişilerdir.
-- Toplam 219 merkez/şehir, 3.163 kayıt, 1.993 tekil sahâbî.
+- **İstidrâk kayıtları:** Tezde bulunmayıp klasik kaynaklarda tespit edilen 1.381 ek kayıt. Her biri, ilgili kaynaktan alınan Arapça ibare ve sayfa göstergesiyle birlikte verilir. Bu kayıtlar 1.142 sahâbîye aittir; bunların 843'ü Akgün'ün veri tabanında hiç bulunmaz, 299'u ise Akgün'de bulunup yeni yer bilgisi eklenen kişilerdir.
+- Toplam 219 merkez/şehir, 3.162 kayıt, 1.992 tekil sahâbî.
 - Coğrafi atlas (harita), Sahâbe dizini, istatistikler ve metodoloji sayfaları. Haritada genel görünüm, Anadolu odağı ve yakınlaştırma/uzaklaştırma vardır; bazı merkezler için kısa açıklama notları gösterilir.
 - Şehir arama (Arapça merkez adlarıyla da), bölge, merkez, ilişki türü ve kaynak (Tümü / Yalnızca Akgün / Yalnızca istidrâk) süzgeçleri, sahâbî adı, tarihî ibare veya kaynak üzerinden dizinde arama, kayıtları CSV olarak dışa aktarma (tüm veri veya o anki süzgece uyan kayıtlar).
 - Bir sahâbînin gittiği yerleri haritada gösterme.
@@ -61,26 +61,13 @@ Bölgeler on bir başlık altında toplanır: Arap Yarımadası, Kuzey Afrika, �
 - İbnü’l-Esîr, *Üsdü’l-gâbe fî ma‘rifeti’s-sahâbe* (Rifâî neşri)
 - İbn Sa‘d, *et-Tabakâtü’l-kübrâ* (thk. Ali Muhammed Ömer, Mektebetü’l-Hancî, 1421/2001)
 
-Akgün'ün tezinde bu dört eserin dışında da kaynaklar kullanıldığı için, bu boşluğu kapatmak üzere Şâmile'den ayrıca başka eserler taranmıştır. Bunlardan kayıt alınan başlıca eserler şunlardır: Halîfe b. Hayyât (*et-Tabakât*, *et-Târîh*), el-Hatîb el-Bağdâdî (*Târîhu Bağdâd*), İbn Asâkir (*Târîhu Dımaşk*), İbn Hibbân (*Meşâhîru ulemâi’l-emsâr*), İbn Abdülhakem (*Fütûhu Mısr ve’l-Mağrib*), Belâzürî (*Fütûhu’l-Büldân*, *Ensâbü’l-eşrâf*) ve Taberî (*Târîhu’r-rusül ve’l-mülûk*). Bunların yanında az sayıda kayıt; Ebû Nuaym, Yâkūt el-Hamevî, İbn Kesîr, ez-Zehebî, es-Süyûtî ve diğer bazı eserlerden alınmıştır. Bu eserlerden alınan kayıtların sayfa göstergesi Şâmile'deki neşre göredir.
+Akgün kayıtlarındaki *el-İstî‘âb* ve *et-Tabakâtü’l-kübrâ* atıfları da aynı neşirlere göredir.
+
+Akgün'ün tezinde bu dört eserin dışında da kaynaklar kullanıldığı için, bu boşluğu kapatmak üzere Şâmile'den ayrıca başka eserler taranmıştır. Bunlardan kayıt alınan başlıca eserler şunlardır: Halîfe b. Hayyât (*et-Tabakât*, *et-Târîh*), el-Hatîb el-Bağdâdî (*Târîhu Bağdâd*), İbn Asâkir (*Târîhu Dımaşk*), İbn Hibbân (*Meşâhîru ulemâi’l-emsâr*), İbn Abdülhakem (*Fütûhu Mısr ve’l-Mağrib*), Belâzürî (*Fütûhu’l-büldân*, *Ensâbü’l-eşrâf*) ve Taberî (*Târîhu’r-rusül ve’l-mülûk*). Bunların yanında az sayıda kayıt; Ebû Nuaym, Yâkūt el-Hamevî, İbn Kesîr, ez-Zehebî, es-Süyûtî ve diğer bazı eserlerden alınmıştır. Bu eserlerden alınan kayıtların sayfa göstergesi Şâmile'deki neşre göredir.
 
 Bir kaydın eklenebilmesi için kaynaktaki ibarenin, sahâbînin o yere gittiğini veya orada bulunduğunu göstermesi gerekir. el-İsâbe'de sahâbîlik bakımından 3. ve 4. kısımda anılan kişiler kapsama alınmamıştır. Akgün kayıtlarıyla çakışan istidrâk kayıtları, aynı kişi ve aynı yer için tekrar edilmemiş; yazım farkı olanlar Akgün'deki ad yazımıyla eşitlenmiştir. Tezdeki kayıtlara dokunulmamıştır. Eski kayıtların bir kısmında "not" ve "kaynak kontrolü" alanları, kaydın kendi kategori, yer ve atfından türetilen kısa ifadelerle doldurulmuştur; bu ifadeler ek bir bilgi içermez.
 
 Adlar TDV İslâm Ansiklopedisi imlâsına, kaynak gösterimleri İSNAD Atıf Sistemi'nin 2. edisyonuna göre düzenlenmiştir.
-
-## Son güncellemeler
-
-- Koordinat düzeltmeleri: Dımaşk (36.29, 33.51), Kayrevân (enlem 35.68) ve Şeyzer (enlem 35.15). Değişiklik `index.html` ve KML dosyasında yapılmıştır.
-- Kaynak adı yazımları birleştirildi: *Fütûhu’l-Büldân*, *Dürrü’s-sehâbe*, *Târîhu Isbahân*, *Mu‘cemü’l-Büldân*; "Belâzürî" yazımı esas alındı.
-- Toplam tekil sahâbî sayısı (1.993) ile arayüzdeki sabit metin eşitlendi.
-
-## Bilinen açık noktalar
-
-Aşağıdakiler kaynak metinle karşılaştırılarak kesinleştirilecektir:
-
-- İstidrâk kayıtlarında on kaydın `sources` alanındaki cilt/sayfa ile delil künyesindeki sayfa farklıdır.
-- Adî b. Mürre (vefat yeri Kûfe yazılmış, delil Cezîre diyor) ve el-Hâris b. el-Hâris el-Gâmidî (yer Dımaşk yazılmış, delil Humus diyor) kayıtlarının yeri doğrulanacaktır.
-- Akgün kayıtlarında yazarsız "et-Tabakât" kısaltması ile neşir bilgisi eksiktir; el-İstî‘âb cilt/sayfaları farklı neşirlere ait olabilir.
-- Şam, Filistin ve Ürdün bölge adlarıdır; haritada tek nokta olarak gösterilirler.
 
 ## Yapay zekâ kullanımı
 
