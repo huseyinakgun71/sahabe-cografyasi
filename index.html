@@ -269,29 +269,50 @@ th[aria-sort=descending] button::after { content: " ↓"; }
 /* Harici bağlantı düğmesi */
 .button-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-decoration: none; white-space: nowrap; }
 
+
+/* Dil seçici */
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); padding: 2px; min-height: 38px; }
+.lang-switch button { border: 0; background: transparent; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; padding: 5px 9px; border-radius: 5px; line-height: 1; min-height: 32px; transition: background .15s ease, color .15s ease; }
+.lang-switch button:hover:not([aria-pressed=true]) { background: var(--soft); color: var(--dark); }
+.lang-switch button[aria-pressed=true] { background: var(--green); color: #fff; }
+@media (max-width: 900px) {
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .header-actions { gap: 6px; }
+  .lang-switch button { padding: 4px 7px; font-size: .74rem; }
+}
+
 </style>
 </head>
 <body>
-  <a class="skip" href="#main">İçeriğe geç</a>
+  <a class="skip" id="skip-link" href="#main">İçeriğe geç</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#atlas" class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Sahâbe Coğrafyası<small>Dijital atlas ve dizin</small></span></a>
-      <nav aria-label="Sayfalar">
-        <a href="#atlas" aria-current="page">Coğrafi atlas</a>
-        <a href="#dizin">Sahâbe dizini</a>
-        <a href="#istatistik">İstatistikler</a>
-                <a href="#metodoloji">Metodoloji &amp; Analiz</a>
+      <a href="#atlas" class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span><span id="brand-title">Sahâbe Coğrafyası</span><small id="brand-sub">Dijital atlas ve dizin</small></span></a>
+      <nav id="site-nav" aria-label="Sayfalar">
+        <a href="#atlas" aria-current="page" id="nav-atlas">Coğrafi atlas</a>
+        <a href="#dizin" id="nav-dizin">Sahâbe dizini</a>
+        <a href="#istatistik" id="nav-istatistik">İstatistikler</a>
+        <a href="#metodoloji" id="nav-metodoloji">Metodoloji &amp; Analiz</a>
       </nav>
-      <button class="button export" id="export-all">Birleşik veriyi indir (CSV)</button>
+      <div class="header-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Dil seçimi">
+          <button type="button" data-lang="tr" aria-pressed="true" lang="tr">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button class="button export" id="export-all">Birleşik veriyi indir (CSV)</button>
+      </div>
     </div>
   </header>
   <section class="hero" aria-labelledby="page-title">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Birleşik dijital tarih atlası · Akgün &amp; İstidrak</p>
+        <p class="eyebrow" id="hero-eyebrow">Birleşik dijital tarih atlası · Akgün &amp; İstidrak</p>
         <h1 id="page-title">Sahâbe Coğrafyası</h1>
-        <p>Prof. Dr. Hüseyin Akgün’ün sahâbe coğrafyası verilerini ve klasik kaynaklardan (el-İsâbe, Üsdü’l-gâbe, el-İstî‘âb, et-Tabakât) İbn Hacer kriterlerine göre derlenen istidrakları tek harita ve dizinde inceleyin.</p>
-        <p class="credit">Ana veri kaynağı <strong>Prof. Dr. Hüseyin Akgün</strong> (1999 / 2015) · İstidraklar: <strong>Klasik Tabakât Kaynakları</strong> (İbn Hacer Kriterli)</p>
+        <p id="hero-desc">Prof. Dr. Hüseyin Akgün’ün sahâbe coğrafyası verilerini ve klasik kaynaklardan (el-İsâbe, Üsdü’l-gâbe, el-İstî‘âb, et-Tabakât) İbn Hacer kriterlerine göre derlenen istidrakları tek harita ve dizinde inceleyin.</p>
+        <p class="credit" id="hero-credit">Ana veri kaynağı <strong>Prof. Dr. Hüseyin Akgün</strong> (1999 / 2015) · İstidraklar: <strong>Klasik Tabakât Kaynakları</strong> (İbn Hacer Kriterli)</p>
       </div>
       <dl class="metrics" id="metrics" aria-label="Veri özeti"></dl>
     </div>
@@ -300,8 +321,8 @@ th[aria-sort=descending] button::after { content: " ↓"; }
     <noscript><p class="card notice">Atlası ve dizini kullanmak için JavaScript’i etkinleştirin.</p></noscript>
     <section id="atlas" aria-labelledby="atlas-title">
       <div class="section-head">
-        <div><h2 id="atlas-title" tabindex="-1">Coğrafi atlas</h2><p>Bölge seçin veya haritadaki bir merkezi açarak ilgili kayıtları görün.</p></div>
-        <label class="field atlas-field">Tarihî bölge<select id="atlas-region"></select></label>
+        <div><h2 id="atlas-title" tabindex="-1">Coğrafi atlas</h2><p id="atlas-sub">Bölge seçin veya haritadaki bir merkezi açarak ilgili kayıtları görün.</p></div>
+        <label class="field atlas-field"><span id="lbl-atlas-region">Tarihî bölge</span><select id="atlas-region"></select></label>
       </div>
       <div id="person-map-banner" class="person-map-banner" hidden>
         <div>
@@ -316,9 +337,9 @@ th[aria-sort=descending] button::after { content: " ↓"; }
             <div class="controls">
               <button id="map-overview" class="button" aria-pressed="true">Genel görünüm</button>
               <button id="map-anatolia" class="button" aria-pressed="false">Anadolu’ya odaklan</button>
-              <a class="button button-link" href="https://www.google.com/maps/d/viewer?mid=13Yrgk1wr2_8JjSVdjLHP4K25Iw0TXXU&amp;hl=tr" target="_blank" rel="noopener noreferrer">Google Harita’da Aç <span aria-hidden="true">↗</span></a>
+              <a id="map-google-link" class="button button-link" href="https://www.google.com/maps/d/viewer?mid=13Yrgk1wr2_8JjSVdjLHP4K25Iw0TXXU&amp;hl=tr" target="_blank" rel="noopener noreferrer"><span id="map-google-text">Google Harita’da Aç</span> <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="controls zoom" aria-label="Harita yakınlığı">
+            <div class="controls zoom" id="map-zoom-group" aria-label="Harita yakınlığı">
               <button id="zoom-out" class="button" aria-label="Uzaklaştır">−</button>
               <button id="zoom-in" class="button" aria-label="Yakınlaştır">+</button>
             </div>
@@ -332,7 +353,7 @@ th[aria-sort=descending] button::after { content: " ↓"; }
             </svg>
             <p id="map-empty" class="map-empty" hidden>Bu bölgede koordinatı girilmiş merkez yok. Kayıtları şehir dizininden inceleyebilirsiniz.</p>
           </div>
-          <figcaption><span class="legend"><i></i>Konumu işaretli merkez <i></i>Seçili merkez <i class="area"></i>Bölge adı (temsilî konum)</span><span id="map-coverage"></span><span id="map-source"></span></figcaption>
+          <figcaption><span class="legend" id="map-legend"><i></i>Konumu işaretli merkez <i></i>Seçili merkez <i class="area"></i>Bölge adı (temsilî konum)</span><span id="map-coverage"></span><span id="map-source"></span></figcaption>
         </figure>
         <aside class="city-panel card" aria-labelledby="city-title">
           <div id="city-detail" aria-live="polite"></div>
@@ -345,8 +366,8 @@ th[aria-sort=descending] button::after { content: " ↓"; }
         <div class="section-head">
           <div><h3 id="city-browser-title">Şehirler ve diğer merkezler</h3><p id="city-count" role="status"></p></div>
           <div class="controls">
-            <label class="field">Merkez ara<input id="city-search" type="search" placeholder="Örn. Âmid"></label>
-            <label class="field">Sıralama<select id="city-sort"><option value="alpha">Alfabetik</option><option value="count">Kayıt sayısına göre</option></select></label>
+            <label class="field"><span id="lbl-city-search">Merkez ara</span><input id="city-search" type="search" placeholder="Örn. Âmid"></label>
+            <label class="field"><span id="lbl-city-sort">Sıralama</span><select id="city-sort"><option value="alpha">Alfabetik</option><option value="count">Kayıt sayısına göre</option></select></label>
           </div>
         </div>
         <div id="alphabet" class="alphabet" aria-label="Merkez adının baş harfi"></div>
@@ -354,14 +375,14 @@ th[aria-sort=descending] button::after { content: " ↓"; }
       </section>
     </section>
     <section id="dizin" hidden aria-labelledby="directory-title">
-      <div class="section-head"><div><h2 id="directory-title" tabindex="-1">Sahâbe dizini</h2><p>Şahıs adı, tarihî ibare veya kaynak üzerinden arayın. Ayrıntılar için şahıs adına tıklayın.</p></div></div>
+      <div class="section-head"><div><h2 id="directory-title" tabindex="-1">Sahâbe dizini</h2><p id="directory-sub">Şahıs adı, tarihî ibare veya kaynak üzerinden arayın. Ayrıntılar için şahıs adına tıklayın.</p></div></div>
       <div class="card directory-card">
         <div class="filters">
-          <label class="field search-field">Dizinde ara<input id="search" type="search" placeholder="Örn. Kufe, nezele, el-İsâbe"></label>
-          <label class="field">Bölge<select id="region"></select></label>
-          <label class="field">Merkez<select id="city"></select></label>
-          <label class="field">İlişki türü<select id="category"></select></label>
-          <label class="field">Kaynak<select id="directory-author"><option value="">Tümü (Akgün + İstidrak)</option><option value="akgun">Yalnızca Akgün</option><option value="istidrak">Yalnızca istidrâk kayıtları</option></select></label>
+          <label class="field search-field"><span id="lbl-dir-search">Dizinde ara</span><input id="search" type="search" placeholder="Örn. Kufe, nezele, el-İsâbe"></label>
+          <label class="field"><span id="lbl-dir-region">Bölge</span><select id="region"></select></label>
+          <label class="field"><span id="lbl-dir-city">Merkez</span><select id="city"></select></label>
+          <label class="field"><span id="lbl-dir-category">İlişki türü</span><select id="category"></select></label>
+          <label class="field"><span id="lbl-dir-author">Kaynak</span><select id="directory-author"><option value="">Tümü (Akgün + İstidrak)</option><option value="akgun">Yalnızca Akgün</option><option value="istidrak">Yalnızca istidrâk kayıtları</option></select></label>
         </div>
         <div class="results-toolbar">
           <div><p id="results-count" role="status"></p><p id="directory-source-note" class="small" hidden></p></div>
@@ -371,18 +392,18 @@ th[aria-sort=descending] button::after { content: " ↓"; }
           </div>
         </div>
         <div class="table-scroll">
-          <table class="directory-table" aria-label="Sahâbe kayıtları">
+          <table class="directory-table" id="directory-table" aria-label="Sahâbe kayıtları">
             <thead><tr>
-              <th scope="col"><button data-sort="0">Sahâbe adı</button></th>
-              <th scope="col"><button data-sort="1">Gittiği / yerleştiği şehirler</button></th>
-              <th scope="col"><button data-sort="5">İlişki türü</button></th>
-              <th scope="col">İbare / not</th><th scope="col">Kaynak</th>
+              <th scope="col"><button data-sort="0" id="th-name">Sahâbe adı</button></th>
+              <th scope="col"><button data-sort="1" id="th-cities">Gittiği / yerleştiği şehirler</button></th>
+              <th scope="col"><button data-sort="5" id="th-category">İlişki türü</button></th>
+              <th scope="col" id="th-note">İbare / not</th><th scope="col" id="th-source">Kaynak</th>
             </tr></thead>
             <tbody id="directory-rows"></tbody>
           </table>
         </div>
         <div class="pagination">
-          <label class="field">Sayfa başına <select id="page-size"><option>25</option><option>50</option><option>100</option></select></label>
+          <label class="field"><span id="lbl-page-size">Sayfa başına</span> <select id="page-size"><option>25</option><option>50</option><option>100</option></select></label>
           <div class="controls">
             <button id="prev" class="button">← Önceki</button>
             <span id="page-label"></span>
@@ -392,31 +413,31 @@ th[aria-sort=descending] button::after { content: " ↓"; }
       </div>
     </section>
     <section id="istatistik" hidden aria-labelledby="stats-title">
-      <div class="section-head"><div><h2 id="stats-title" tabindex="-1">İstatistikler</h2><p>Dağılımlar veri kümesindeki şahıs-yer ilişkilerine göre hesaplanır.</p></div></div>
+      <div class="section-head"><div><h2 id="stats-title" tabindex="-1">İstatistikler</h2><p id="stats-sub">Dağılımlar veri kümesindeki şahıs-yer ilişkilerine göre hesaplanır.</p></div></div>
       <div id="stats-kpis" class="stats-kpi-grid"></div>
       <div class="stats-charts-row">
         <section class="card stats-chart-card">
-          <h3>Bölgelere Göre Dağılım <small>(kayıt · tekil sahâbî)</small></h3>
+          <h3 id="stats-region-title">Bölgelere Göre Dağılım <small>(kayıt · tekil sahâbî)</small></h3>
           <div id="stats-region-svg"></div>
         </section>
         <section class="card stats-chart-card">
-          <h3>İlişki Türlerine Göre Dağılım</h3>
+          <h3 id="stats-category-title">İlişki Türlerine Göre Dağılım</h3>
           <div id="stats-category-svg"></div>
         </section>
       </div>
       <div class="stats-grid">
-        <section class="card stats-card"><h3>En çok kaydı olan 15 merkez</h3><ol id="stats-city" class="bar-list"></ol></section>
-        <section class="card stats-card"><h3>En çok merkezde kaydı olan sahâbîler</h3><ol id="stats-people" class="people-list"></ol></section>
+        <section class="card stats-card"><h3 id="stats-top-cities-title">En çok kaydı olan 15 merkez</h3><ol id="stats-city" class="bar-list"></ol></section>
+        <section class="card stats-card"><h3 id="stats-top-people-title">En çok merkezde kaydı olan sahâbîler</h3><ol id="stats-people" class="people-list"></ol></section>
       </div>
     </section>
     <section id="metodoloji" hidden aria-labelledby="meth-title">
       <div class="section-head">
         <div>
           <h2 id="meth-title" tabindex="-1">Metodoloji ve İstidrak İlkeleri</h2>
-          <p class="lead">Bu atlasın temelini, Hüseyin Akgün’ün <em>Sahâbe Coğrafyası</em> adlı eserinde (Gece Kitaplığı, 2015) takip ettiği usûl ve topladığı veriler oluşturur. Akgün’ün çalışmasında bulunmayan şahıs ve yer kayıtları ise <strong>istidrak</strong> adıyla ayrıca işaretlenerek eklenmiştir.</p>
+          <p class="lead" id="meth-lead">Bu atlasın temelini, Hüseyin Akgün’ün <em>Sahâbe Coğrafyası</em> adlı eserinde (Gece Kitaplığı, 2015) takip ettiği usûl ve topladığı veriler oluşturur. Akgün’ün çalışmasında bulunmayan şahıs ve yer kayıtları ise <strong>istidrak</strong> adıyla ayrıca işaretlenerek eklenmiştir.</p>
         </div>
       </div>
-      <div class="meth-grid">
+      <div class="meth-grid" id="meth-grid">
         <div class="card">
           <h3>1. Araştırmanın Usûlü</h3>
           <p>Çalışma, sahâbe ricâli ve tabakât kitaplarının taranmasıyla başlamış; buna şehir tarihleri, tarih kitapları ve diğer kaynaklar eklenmiştir. Böylece gittikleri yer hakkında bilgi bulunan yaklaşık 1500 sahâbî tespit edilmiştir. Hicâz’da yaşayanlar fazla dikkate alınmadığından, bunlarla birlikte sayı yaklaşık 2000’dir; bu da bilinen sahâbe sayısının yaklaşık altıda biridir. Yer bilgisi bulunamayan sahâbîlerin büyük bölümünün hayatını büyük ihtimalle Hicâz’da, özellikle Medine’de geçirdiği kabul edilmiştir (Akgün, <em>Sahâbe Coğrafyası</em>, 21). Bu dijital atlasta ise, aynı kişiler bir kez sayıldığında, Akgün’ün kitabından atlasa aktarılan <span id="stat-akgun-people">1.147</span> sahâbîye istidrak katmanından gelen <span id="stat-new-people">844</span> yeni kişi eklenmiş ve toplam <span id="stat-total-people">1.991</span> ayrı sahâbî kaydı oluşmuştur.</p>
@@ -463,14 +484,14 @@ th[aria-sort=descending] button::after { content: " ↓"; }
     </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap footer-inner"><strong>Sahâbe Coğrafyası</strong><p>Prof. Dr. Hüseyin Akgün, <cite>Sahâbe Coğrafyası</cite> (1999 Yüksek Lisans Tezi; Gece Kitaplığı, 1. bs., Ocak 2015) ile klasik tabakât ve tarih kaynaklarından (<em>el-İsâbe</em>, <em>Üsdü’l-gâbe</em>, <em>el-İstî‘âb</em>, <em>et-Tabakâtü’l-kübrâ</em>) İbn Hacer kriterlerine göre derlenen istidraklar.</p></div>
+    <div class="wrap footer-inner"><strong id="footer-title">Sahâbe Coğrafyası</strong><p id="footer-desc">Prof. Dr. Hüseyin Akgün, <cite>Sahâbe Coğrafyası</cite> (1999 Yüksek Lisans Tezi; Gece Kitaplığı, 1. bs., Ocak 2015) ile klasik tabakât ve tarih kaynaklarından (<em>el-İsâbe</em>, <em>Üsdü’l-gâbe</em>, <em>el-İstî‘âb</em>, <em>et-Tabakâtü’l-kübrâ</em>) İbn Hacer kriterlerine göre derlenen istidraklar.</p></div>
   </footer>
   <dialog id="profile" aria-labelledby="profile-name">
     <header class="profile-head">
       <div><h2 id="profile-name"></h2><p id="profile-summary"></p></div>
       <div class="profile-actions">
         <button id="profile-show-map" class="button primary" type="button">Gittiği yerleri haritada göster →</button>
-        <form method="dialog"><button class="button" aria-label="Profili kapat" autofocus>×</button></form>
+        <form method="dialog"><button class="button" id="profile-close" aria-label="Profili kapat" autofocus>×</button></form>
       </div>
     </header>
     <div id="profile-rows"></div>
@@ -486,9 +507,434 @@ const CITY_COORDS = {"Adıyaman":[38.2769,37.764],"Ahlât":[42.4871,38.7553],"Â
 const REGION_AREAS = new Set(["Şam", "Filistin", "Ürdün", "Mısır", "Yemen", "Irâk", "Cezîre", "Sevâd", "Fâris", "Hûzistân", "Horâsân", "Taberistân", "Sicistân", "Tuhâristân", "Zâbülistân", "Deylem", "Cîlân", "Azerbaycan", "Ermîniye", "İfrîkiyye", "Mağrib", "Endelüs", "Habeşistân", "Nûbe", "Sa‘îd", "Hind", "Mükrân", "Çin", "Necd", "Hadramût", "Bahreyn", "Umân", "Rûm (Anadolu)"]);
     const CITY_NOTES = {"Adıyaman": "Safvân b. el-Muattal'ın kabrinin bulunduğu ve Anadolu sahâbe türbelerinin yer aldığı merkez (s. 85).", "Ahlât": "Van Gölü'nün kuzeybatısında yer alır; Cezîre fâtihi Iyâd b. Ğanm (h. 20) ve Habîb b. Mesleme (h. 24) tarafından fethedildi (s. 87).", "Âmid (Diyarbakır)": "Iyâd b. Ğanm tarafından savaşmadan fethedildi; Hâlid b. el-Velîd, Muâz b. Cebel ve Sa‘îd b. Zeyd fethinde bulundu (s. 87).", "Ammûriye": "İç-batı Anadolu'da Emirdağ yakınlarındadır; Umeyr b. Sa‘d, Muâviye, Ebû Eyyûb, Ubâde b. Sâmit ve Ebû Zerr'in katıldığı seferlere sahne oldu (s. 83–84).", "Ankara": "Muâviye b. Ebî Süfyân (ö. 60) buraya gazâda bulundu (s. 83).", "Antakya": "Ebû Ubeyde b. el-Cerrâh (638), Iyâd b. Ğanm ve Habîb b. Mesleme tarafından teslim alınan stratejik sınır şehri (s. 83).", "Basra": "Hz. Ömer'in emriyle Utbe b. Ğazvân tarafından h. 14'te kurulan ordugâh ve ilim şehri; burada en son vefat eden sahâbî Enes b. Mâlik'tir (s. 70–71).", "Bingöl (Çapakçur)": "İslâm kaynaklarında Cebelü Cûr olarak geçer; Hz. Osman döneminde Habîb b. Mesleme kumandasındaki orduyla fethedildi (s. 86).", "Bitlis": "Cezîre fâtihi Iyâd b. Ğanm el-Fihrî tarafından 641 yılında fethedildi (s. 87).", "Cizre": "H. 17 yılında Iyâd b. Ğanm el-Fihrî tarafından fethedildi (s. 88).", "Dârâ": "Mardin'in doğusunda yer alan tarihî yerleşim; Iyâd b. Ğanm tarafından fethedildi (s. 88).", "Dımaşk": "Şam bölgesinin merkezi; Muâviye b. Ebî Süfyân valilik yaptı, Ebû'd-Derdâ kadılık görevinde bulundu, en son vefat eden sahâbî Vâsile b. el-Eska'dır (s. 59–60).", "Erdek": "Seyyid Gâzî adlı bir sahâbînin burada medfûn olduğu rivayet edilir (s. 88–89).", "Erzen": "Meyyâfârıkîn'in doğusunda, Siirt'in batısında yer alır; Iyâd b. Ğanm tarafından fethedildi (s. 87).", "Erzurum (Kalîkalâ’)": "Arap kaynaklarında Kalîkalâ' olarak geçer; 653'te Habîb b. Mesleme tarafından zapt edildi, Haccâc b. Ilât burada vefat etti (s. 84).", "Harrân": "H. 17'de Iyâd b. Ğanm tarafından fethedildi; Ebû Mûsâ el-Eş'arî fethinde bulundu, Dırâr b. el-Ezûr buraya yerleşip vefat etti (s. 86).", "Hasankeyf": "Iyâd b. Ğanm el-Fihrî tarafından h. 19'da fethedildi (s. 86).", "Humus": "Haleb ile Dımaşk arasında önemli merkez; 500 sahâbenin geldiği rivayet edilir, Sa‘îd b. Âmir ve Nu‘mân b. Beşîr idarecilik yaptı (s. 61–62).", "İstanbul": "Kaynaklarda el-Kostantîniyye adıyla geçer; h. 50 kuşatmasında Ebû Eyyûb el-Ensârî (ö. 50) ve Ebû Şeybe el-Hudrî burada vefat edip defnedildi (s. 81–83).", "İzmir ve Ege Adaları": "Muâviye'nin gönderdiği donanma Sakız gibi Ege adalarını ve 672 yılında İzmir'i zapt etti (s. 88).", "İznik": "Abdülvehhâb Gâzî adlı bir sahâbînin burada medfûn olduğu kabul edilmektedir (s. 89).", "Kemah": "Habîb b. Mesleme ve Safvân b. el-Muattal tarafından kuşatılan Fırat boyu kalesi (s. 84).", "Kûfe": "Hz. Ömer'in emriyle Sa‘d b. Ebî Vakkâs tarafından h. 17'de kuruldu; Abdullah b. Mes‘ûd burada ilim halkası kurdu, en son vefat eden sahâbî Abdullah b. Ebî Evfâ'dır (s. 71–72).", "Malatya": "Iyâd b. Ğanm'ın görevlendirdiği Habîb b. Mesleme tarafından fethedildi (s. 85).", "Maraş": "Hâlid b. el-Velîd tarafından fethedildi; Süfyân b. Avf el-Gâmidî (30/650-51) buradan Bizans topraklarına akınlar düzenledi (s. 85–86).", "Meyyâfârıkîn (Silvan)": "Diyâru Bekr bölgesinin önemli merkezi; Iyâd b. Ğanm'ın 100 sahâbenin de bulunduğu ordusuyla fethedildi (s. 87).", "Mısır": "Amr b. el-Âs tarafından fethedildi; Süyûtî 353 sahâbenin Mısır'a geldiğini kaydeder, en son vefat eden sahâbî Abdullah b. Hâris ez-Zebîdî'dir (s. 51–52).", "Nusaybîn": "H. 19'da Iyâd b. Ğanm tarafından fethedildi; Huzeyfe b. el-Yemân buraya yerleşip evlendi (s. 88).", "Sakarya": "Emirdağ semtinde Osmân b. Zeyd adına türbe bulunmakla birlikte bu isim klasik sahâbe kaynaklarında geçmemektedir (s. 89).", "Şimşât": "Elazığ yakınlarında Murat (Fırat) kenarındaki tarihî yerleşim (Arsamosata); Safvân b. el-Muattal ve Habîb b. Mesleme'nin gayretleriyle fethedildi (s. 84).", "Tillo": "Iyâd b. Ğanm el-Fihrî tarafından fethedildi (s. 88).", "Urfa (er-Ruhâ)": "Tarihte er-Ruhâ adıyla bilinir; Şurahbîl b. Hasene fethetti, Adî b. Amîra el-Kindî yerleşip vefat etti, Umeyr b. Sa‘d mescid yaptırdı (s. 86).", "Cebele": "Suriye sahilinde liman şehri; Muâviye b. Ebî Süfyân’ın yeniden kurdurduğu kale.", "Aynu Şems": "Fustât’ın kuzeydoğusunda eski Heliopolis; Mısır fethinde ele geçirildi.", "Zevîle": "Fizan’da (Libya) kervan şehri; Ukbe b. Nâfi‘ buraya kadar ulaştı.", "Cerme": "Fizan’ın merkezi (Germa); Ukbe b. Nâfi‘ Veddân’dan buraya yürüdü.", "Veddân (Fizan)": "Libya’da Sirt’in güneyindeki vaha şehri; Hicaz’daki Veddân’dan ayrıdır.", "Şehrizor": "Kuzey Irak’ta Hulvân ile Musul arasındaki ova ve şehir.", "Nesâ": "Horasan’da Ebîverd’in batısında şehir (bugün Aşkabat yakını).", "Zâtü’s-Savârî": "h. 34’te Likya açıklarında yapılan deniz savaşı; haritadaki konum temsilîdir."};
 const $ = id => document.getElementById(id);
-const collator = new Intl.Collator('tr', { sensitivity: 'base' });
-const numbers = new Intl.NumberFormat('tr-TR');
+
+const REGION_EN = {
+  '1. Arap Yarımadası': 'Arabian Peninsula',
+  '2. Kuzey Afrika': 'North Africa',
+  '3. Şam': 'Greater Syria (al-Shām)',
+  '4. Irâk': 'Iraq',
+  '5. Anadolu': 'Anatolia',
+  '6. Akdeniz Adaları': 'Mediterranean Islands',
+  '7. Azerbaycan – Ermenistan': 'Azerbaijan – Armenia',
+  '8. İran': 'Iran',
+  '9. Horasân ve Mâverâünnehr': 'Khorasan & Transoxiana',
+  '10. Hindistan ve Sind': 'India & Sind',
+  '11. Çin': 'China',
+};
+
+const CATEGORY_EN = {
+  'Yerleşim / İkamet': 'Settlement / Residence',
+  'Fetih / Gaza': 'Conquest / Campaign',
+  'Vefat / Şehadet': 'Death / Martyrdom',
+  'Nisbe / Sayılma': 'Nisba / Attribution',
+  'İdare / Görev': 'Governance / Office',
+  'Ziyaret / Sefer': 'Visit / Journey',
+  'Hicret': 'Migration (Hijra)',
+  'Defin': 'Burial',
+  'Türbe / Rivayet': 'Shrine / Local Tradition',
+  'Diğer': 'Other',
+  'Belirtilmemiş': 'Unspecified',
+  'İstidrak': 'Istidrāk',
+  'Valilik / Görev': 'Governorship / Office',
+  'Diğer / Belirtilmemiş': 'Other / Unspecified',
+};
+
+const CITY_NOTES_EN = {
+  "Adıyaman": "Center containing the tomb of Ṣafwān b. al-Muʿaṭṭal and Anatolian Companion shrines (p. 85).",
+  "Ahlât": "Located northwest of Lake Van; conquered by ʿIyāḍ b. Ghanm (20 AH), conqueror of al-Jazīra, and Ḥabīb b. Maslama (24 AH) (p. 87).",
+  "Âmid (Diyarbakır)": "Conquered without battle by ʿIyāḍ b. Ghanm; Khālid b. al-Walīd, Muʿādh b. Jabal, and Saʿīd b. Zayd participated in its conquest (p. 87).",
+  "Ammûriye": "Located near Emirdağ in west-central Anatolia; scene of campaigns joined by ʿUmayr b. Saʿd, Muʿāwiya, Abū Ayyūb, ʿUbāda b. al-Ṣāmit, and Abū Dharr (pp. 83–84).",
+  "Ankara": "Muʿāwiya b. Abī Sufyān (d. 60 AH) led a campaign here (p. 83).",
+  "Antakya": "Strategic frontier city surrendered to Abū ʿUbayda b. al-Jarrāḥ (638), ʿIyāḍ b. Ghanm, and Ḥabīb b. Maslama (p. 83).",
+  "Basra": "Garrison and scholarly city founded in 14 AH by ʿUtba b. Ghazwān on the order of Caliph ʿUmar; the last Companion to die here was Anas b. Mālik (pp. 70–71).",
+  "Bingöl (Çapakçur)": "Known as Jabal Jūr in Islamic sources; conquered during Caliph ʿUthmān's reign by the army led by Ḥabīb b. Maslama (p. 86).",
+  "Bitlis": "Conquered in 641 by ʿIyāḍ b. Ghanm al-Fihrī, conqueror of al-Jazīra (p. 87).",
+  "Cizre": "Conquered in 17 AH by ʿIyāḍ b. Ghanm al-Fihrī (p. 88).",
+  "Dârâ": "Historic settlement east of Mardin; conquered by ʿIyāḍ b. Ghanm (p. 88).",
+  "Dımaşk": "Center of Greater Syria (al-Shām); Muʿāwiya b. Abī Sufyān served as governor, Abū al-Dardāʾ as judge, and the last Companion to die here was Wāthila b. al-Asqaʿ (pp. 59–60).",
+  "Erdek": "Tradition holds that a Companion named Sayyid Ghāzī is buried here (pp. 88–89).",
+  "Erzen": "Located east of Mayyāfāriqīn and west of Siirt; conquered by ʿIyāḍ b. Ghanm (p. 87).",
+  "Erzurum (Kalîkalâ’)": "Known as Qālīqalā in Arabic sources; captured in 653 by Ḥabīb b. Maslama; al-Ḥajjāj b. ʿIlāṭ died here (p. 84).",
+  "Harrân": "Conquered in 17 AH by ʿIyāḍ b. Ghanm; Abū Mūsā al-Ashʿarī participated in its conquest, and Ḍirār b. al-Azwar settled and died here (p. 86).",
+  "Hasankeyf": "Conquered in 19 AH by ʿIyāḍ b. Ghanm al-Fihrī (p. 86).",
+  "Humus": "Major center between Aleppo and Damascus; 500 Companions are reported to have arrived here; Saʿīd b. ʿĀmir and al-Nuʿmān b. Bashīr served as governors (pp. 61–62).",
+  "İstanbul": "Called al-Qusṭanṭīniyya in classical sources; during the 50 AH siege, Abū Ayyūb al-Anṣārī (d. 50 AH) and Abū Shayba al-Khudrī died and were buried here (pp. 81–83).",
+  "İzmir ve Ege Adaları": "The fleet dispatched by Muʿāwiya captured Aegean islands such as Chios and seized Izmir in 672 (p. 88).",
+  "İznik": "A Companion named ʿAbd al-Wahhāb Ghāzī is traditionally held to be buried here (p. 89).",
+  "Kemah": "Euphrates fortress besieged by Ḥabīb b. Maslama and Ṣafwān b. al-Muʿaṭṭal (p. 84).",
+  "Kûfe": "Founded in 17 AH by Saʿd b. Abī Waqqāṣ on the order of Caliph ʿUmar; ʿAbdallāh b. Masʿūd established a scholarly circle here, and the last Companion to die here was ʿAbdallāh b. Abī Awfā (pp. 71–72).",
+  "Malatya": "Conquered by Ḥabīb b. Maslama under the assignment of ʿIyāḍ b. Ghanm (p. 85).",
+  "Maraş": "Conquered by Khālid b. al-Walīd; Sufyān b. ʿAwf al-Ghāmidī (30/650–51) launched raids into Byzantine territory from here (pp. 85–86).",
+  "Meyyâfârıkîn (Silvan)": "Major center of Diyār Bakr; conquered by ʿIyāḍ b. Ghanm's army, which included 100 Companions (p. 87).",
+  "Mısır": "Conquered by ʿAmr b. al-ʿĀṣ; al-Suyūṭī records 353 Companions who came to Egypt; the last Companion to die here was ʿAbdallāh b. al-Ḥārith al-Zabīdī (pp. 51–52).",
+  "Nusaybîn": "Conquered in 19 AH by ʿIyāḍ b. Ghanm; Ḥudhayfa b. al-Yamān settled and married here (p. 88).",
+  "Sakarya": "Although a shrine attributed to ʿUthmān b. Zayd exists in the Emirdağ district, this name does not appear in classical Companion sources (p. 89).",
+  "Şimşât": "Historic settlement (Arsamosata) on the Murat (Euphrates) near Elazığ; conquered through the efforts of Ṣafwān b. al-Muʿaṭṭal and Ḥabīb b. Maslama (p. 84).",
+  "Tillo": "Conquered by ʿIyāḍ b. Ghanm al-Fihrī (p. 88).",
+  "Urfa (er-Ruhâ)": "Historically known as al-Ruhā; conquered by Shuraḥbīl b. Ḥasana, ʿAdī b. ʿAmīra al-Kindī settled and died here, and ʿUmayr b. Saʿd built a mosque (p. 86).",
+  "Cebele": "Coastal port city in Syria; fortress rebuilt by Muʿāwiya b. Abī Sufyān.",
+  "Aynu Şems": "Ancient Heliopolis northeast of al-Fusṭāṭ; captured during the conquest of Egypt.",
+  "Zevîle": "Caravan town in Fezzan (Libya); ʿUqba b. Nāfiʿ reached this far.",
+  "Cerme": "Capital of Fezzan (Germa); ʿUqba b. Nāfiʿ marched here from Waddān.",
+  "Veddân (Fizan)": "Oasis town south of Sirte in Libya; distinct from Waddān in the Hejaz.",
+  "Şehrizor": "Plain and city in northern Iraq between Ḥulwān and Mosul.",
+  "Nesâ": "City in Khorasan west of Abīward (near modern Ashgabat).",
+  "Zâtü’s-Savârî": "Naval battle fought off the Lycian coast in 34 AH; the map location is representative.",
+};
+
+const I18N = {
+  tr: {
+    pageTitle: 'Sahâbe Coğrafyası | Dijital Atlas',
+    metaDesc: 'Hüseyin Akgün’ün Sahâbe Coğrafyası çalışmasına dayanan dijital atlas ve aranabilir sahâbe dizini.',
+    skip: 'İçeriğe geç',
+    brandTitle: 'Sahâbe Coğrafyası',
+    brandSub: 'Dijital atlas ve dizin',
+    navAria: 'Sayfalar',
+    langAria: 'Dil seçimi',
+    navAtlas: 'Coğrafi atlas',
+    navDizin: 'Sahâbe dizini',
+    navIstatistik: 'İstatistikler',
+    navMetodoloji: 'Metodoloji & Analiz',
+    exportAll: 'Birleşik veriyi indir (CSV)',
+    heroEyebrow: 'Birleşik dijital tarih atlası · Akgün & İstidrak',
+    heroTitle: 'Sahâbe Coğrafyası',
+    heroDesc: 'Prof. Dr. Hüseyin Akgün’ün sahâbe coğrafyası verilerini ve klasik kaynaklardan (el-İsâbe, Üsdü’l-gâbe, el-İstî‘âb, et-Tabakât) İbn Hacer kriterlerine göre derlenen istidrakları tek harita ve dizinde inceleyin.',
+    heroCredit: 'Ana veri kaynağı <strong>Prof. Dr. Hüseyin Akgün</strong> (1999 / 2015) · İstidraklar: <strong>Klasik Tabakât Kaynakları</strong> (İbn Hacer Kriterli)',
+    metricsAria: 'Veri özeti',
+    metricTotal: 'Toplam kayıt (Akgün + İstidrak)',
+    metricAkgun: 'Akgün kaydı',
+    metricIstidrak: 'İstidrak kaydı',
+    metricCenters: 'Merkez / şehir',
+    atlasTitle: 'Coğrafi atlas',
+    atlasSub: 'Bölge seçin veya haritadaki bir merkezi açarak ilgili kayıtları görün.',
+    lblAtlasRegion: 'Tarihî bölge',
+    clearPersonMap: 'Seçimi temizle ×',
+    mapOverview: 'Genel görünüm',
+    mapAnatolia: 'Anadolu’ya odaklan',
+    mapGoogleText: 'Google Harita’da Aç',
+    mapGoogleHl: 'tr',
+    zoomAria: 'Harita yakınlığı',
+    zoomOutAria: 'Uzaklaştır',
+    zoomInAria: 'Yakınlaştır',
+    mapAria: 'Sahâbe kayıtlarının coğrafi dağılımı',
+    mapEmpty: 'Bu bölgede koordinatı girilmiş merkez yok. Kayıtları şehir dizininden inceleyebilirsiniz.',
+    mapLegend: '<i></i>Konumu işaretli merkez <i></i>Seçili merkez <i class="area"></i>Bölge adı (temsilî konum)',
+    mapSourceOk: 'Altlık <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>',
+    mapSourceFail: 'Harita altlığına ulaşılamadı. Konumlar koordinat ızgarasında gösteriliyor.',
+    openCity: 'Merkezin kayıtlarını dizinde aç <span aria-hidden="true">→</span>',
+    cityBrowserTitle: 'Şehirler ve diğer merkezler',
+    lblCitySearch: 'Merkez ara',
+    citySearchPh: 'Örn. Âmid',
+    lblCitySort: 'Sıralama',
+    citySortAlpha: 'Alfabetik',
+    citySortCount: 'Kayıt sayısına göre',
+    alphabetAria: 'Merkez adının baş harfi',
+    allLabel: 'Tümü',
+    allRegions: 'Tüm bölgeler',
+    allCenters: 'Tüm merkezler',
+    allCategories: 'Tüm ilişki türleri',
+    centerNotFound: 'Merkez bulunamadı',
+    noCoords: ' · Harita konumu yok',
+    areaNote: name => `${name} bir bölge adıdır; kaynakta şehir belirtilmeden “${name}” denilen kayıtları toplar. Haritadaki konum temsilîdir.`,
+    sampleRecords: 'Örnek kayıtlar',
+    companionRecords: 'Sahâbe kayıtları',
+    akgunRelTypes: 'Akgün kayıtlarındaki ilişki türleri',
+    istidrakRelTypes: 'İstidrak kayıtlarındaki ilişki türleri',
+    relTypesAria: 'İlişki türleri',
+    recordWord: 'kayıt',
+    centerWord: 'merkez',
+    istidrakLabel: 'İstidrak',
+    sourceMissing: 'Kaynak belirtilmemiş',
+    cityEmpty: 'Aramanıza uygun merkez bulunamadı.',
+    dirTitle: 'Sahâbe dizini',
+    dirSub: 'Şahıs adı, tarihî ibare veya kaynak üzerinden arayın. Ayrıntılar için şahıs adına tıklayın.',
+    lblDirSearch: 'Dizinde ara',
+    dirSearchPh: 'Örn. Kufe, nezele, el-İsâbe',
+    lblDirRegion: 'Bölge',
+    lblDirCity: 'Merkez',
+    lblDirCategory: 'İlişki türü',
+    lblDirAuthor: 'Kaynak',
+    authorAll: 'Tümü (Akgün + İstidrak)',
+    authorAkgun: 'Yalnızca Akgün',
+    authorIstidrak: 'Yalnızca istidrâk kayıtları',
+    clearFilters: 'Filtreleri temizle',
+    exportFiltered: 'Sonuçları indir <span aria-hidden="true">↓</span>',
+    dirTableAria: 'Sahâbe kayıtları',
+    thName: 'Sahâbe adı',
+    thCities: 'Gittiği / yerleştiği şehirler',
+    thCategory: 'İlişki türü',
+    thNote: 'İbare / not',
+    thSource: 'Kaynak',
+    dataLabelNote: 'İbare',
+    dataLabelSource: 'Kaynak',
+    lblPageSize: 'Sayfa başına',
+    prevPage: '← Önceki',
+    nextPage: 'Sonraki →',
+    dirNoteAnatolia: 'Anadolu notu (Akgün, Sahâbe Coğrafyası, 21, 81-82): Sahâbî sayısı sınırlı olduğu için buraya gelen, uğrayan, sefere katılanlar ve folklorik bilgilere dayanılarak sahâbî kabul edilenler de dâhil edilmiştir.',
+    dirNoteDefault: 'Akgün kayıtları ile klasik kaynaklardan (el-İsâbe, Üsdü’l-gâbe, el-İstî‘âb, et-Tabakât) derlenen İstidrak kayıtları birleşik olarak listelenir.',
+    dirResults: (total, start, end) => total ? `${format(total)} dizin girdisi · ${format(start)}–${format(end)} gösteriliyor` : '0 dizin girdisi',
+    dirEmpty: 'Aramanıza uygun kayıt bulunamadı.',
+    statsTitle: 'İstatistikler',
+    statsSub: 'Dağılımlar veri kümesindeki şahıs-yer ilişkilerine göre hesaplanır.',
+    statsKpiTotal: 'Toplam Sahâbî–Yer Kaydı',
+    statsKpiUnique: 'Tekil Sahâbî',
+    statsKpiMulti: 'Çok Merkezli Sahâbî (2+ yer)',
+    statsKpiDeath: 'Vefat / Şehadet Kaydı',
+    statsKpiCenters: 'Merkez / Şehir',
+    statsRegionTitle: 'Bölgelere Göre Dağılım <small>(kayıt · tekil sahâbî)</small>',
+    statsRegionAria: 'Bölgelere Göre Dağılım',
+    statsCategoryTitle: 'İlişki Türlerine Göre Dağılım',
+    statsCategoryAria: 'İlişki Türlerine Göre Dağılım',
+    statsTopCities: 'En çok kaydı olan 15 merkez',
+    statsTopPeople: 'En çok merkezde kaydı olan sahâbîler',
+    pctFmt: p => p < 1 ? '<%1' : '%' + Math.round(p),
+    profileShowMap: 'Gittiği yerleri haritada göster →',
+    profileCloseAria: 'Profili kapat',
+    profileNote: 'İbare',
+    profileNoteSummary: 'İbare özeti',
+    profileSource: 'Klasik kaynak',
+    profileVerify: 'Kaynak kontrolü',
+    personMapTitle: (name, count) => `Seçili Sahâbî: <strong>${escapeHtml(name)}</strong> · Gittiği yerler (${format(count)})`,
+    markerAreaSuffix: ' (bölge adı)',
+    markerAreaShort: ' (bölge)',
+    mapCoverage: (vis, regC, cnt, regT) => `${format(vis)} / ${format(regC)} merkez · ${format(cnt)} / ${format(regT)} kayıt`,
+    csvHeaders: ['DİZİN_ADI', 'KAYNAKTAKİ_AD', 'YER', 'ÇALIŞMA', 'İLİŞKİ_VEYA_DURUM', 'İBARE', 'KLASİK_ATIF'],
+    csvFilename: place => `sahabe_${normalize(place || 'cografyasi')}_kaynakli.csv`,
+    toastCsv: n => `${format(n)} kayıt için CSV hazırlandı.`,
+    footerTitle: 'Sahâbe Coğrafyası',
+    footerDesc: 'Prof. Dr. Hüseyin Akgün, <cite>Sahâbe Coğrafyası</cite> (1999 Yüksek Lisans Tezi; Gece Kitaplığı, 1. bs., Ocak 2015) ile klasik tabakât ve tarih kaynaklarından (<em>el-İsâbe</em>, <em>Üsdü’l-gâbe</em>, <em>el-İstî‘âb</em>, <em>et-Tabakâtü’l-kübrâ</em>) İbn Hacer kriterlerine göre derlenen istidraklar.',
+    methTitle: 'Metodoloji ve İstidrak İlkeleri',
+    methLead: 'Bu atlasın temelini, Hüseyin Akgün’ün <em>Sahâbe Coğrafyası</em> adlı eserinde (Gece Kitaplığı, 2015) takip ettiği usûl ve topladığı veriler oluşturur. Akgün’ün çalışmasında bulunmayan şahıs ve yer kayıtları ise <strong>istidrak</strong> adıyla ayrıca işaretlenerek eklenmiştir.',
+    methCardsHtml: (akgunN, newN, totalN) => `
+        <div class="card">
+          <h3>1. Araştırmanın Usûlü</h3>
+          <p>Çalışma, sahâbe ricâli ve tabakât kitaplarının taranmasıyla başlamış; buna şehir tarihleri, tarih kitapları ve diğer kaynaklar eklenmiştir. Böylece gittikleri yer hakkında bilgi bulunan yaklaşık 1500 sahâbî tespit edilmiştir. Hicâz’da yaşayanlar fazla dikkate alınmadığından, bunlarla birlikte sayı yaklaşık 2000’dir; bu da bilinen sahâbe sayısının yaklaşık altıda biridir. Yer bilgisi bulunamayan sahâbîlerin büyük bölümünün hayatını büyük ihtimalle Hicâz’da, özellikle Medine’de geçirdiği kabul edilmiştir (Akgün, <em>Sahâbe Coğrafyası</em>, 21). Bu dijital atlasta ise, aynı kişiler bir kez sayıldığında, Akgün’ün kitabından atlasa aktarılan <span id="stat-akgun-people">${akgunN}</span> sahâbîye istidrak katmanından gelen <span id="stat-new-people">${newN}</span> yeni kişi eklenmiş ve toplam <span id="stat-total-people">${totalN}</span> ayrı sahâbî kaydı oluşmuştur.</p>
+        </div>
+        <div class="card">
+          <h3>2. Sahâbîlik Ölçütü</h3>
+          <p>Bir kişinin sahâbî olup olmadığında İbn Hacer’in <em>el-İsâbe</em>’si ölçü alınmıştır. İbn Hacer’in hiç anmadığı biri diğer kaynaklarda sahâbî olarak geçiyorsa o da dikkate alınmıştır (Akgün, <em>Sahâbe Coğrafyası</em>, 21). <strong>İstidrak</strong> katmanında ise ayrıca daha dar bir ölçü uygulanmıştır: <em>el-İsâbe</em>’nin yalnızca <strong>1. kısmı</strong> (sahâbîliği rivayet veya şöhretle sabit olanlar) ile <strong>2. kısmı</strong> (Hz. Peygamber’i çocuk yaşta görenler) alınmış; <strong>3. kısım</strong> (muhadramlar) ile <strong>4. kısım</strong> (yanlışlıkla sahâbî sayılanlar) dışarıda bırakılmıştır.</p>
+        </div>
+        <div class="card">
+          <h3>3. Kayıtlarda Önceliğin Belirlenmesi</h3>
+          <p>Bir beldeye gelen sahâbî sayısı sınırlıysa oraya gelen, uğrayan veya fethinde bulunan sahâbîlerin hepsi dikkate alınmıştır. Gelenlerin sayısı çoksa, özellikle orada idârî görev alanlara ve oraya yerleşenlere öncelik verilmiştir (Akgün, <em>Sahâbe Coğrafyası</em>, 21). <em>el-İsâbe</em>’de geçen bir sahâbînin gittiği yere dair bilgi o eserde yoksa, kaynak olarak yalnızca bilginin geçtiği eser gösterilmiştir.</p>
+        </div>
+        <div class="card">
+          <h3>4. Kaynaklar</h3>
+          <p><strong>Sahâbe ricâli:</strong> Çalışma <em>el-İsâbe</em> üzerine kurulmuştur; yer bilgisi bakımından daha zengin olan <em>Üsdü’l-gâbe</em> önemli yer tutar, <em>el-İstî‘âb</em>’dan kısmen yararlanılmıştır. İbn Sa‘d’ın <em>et-Tabakâtü’l-kübrâ</em>’sı ve Halîfe b. Hayyât’ın <em>Kitâbü’t-Tabakât</em>’ı da temel kaynaklardandır. <strong>Şehir tarihleri:</strong> özellikle Bağdat, Isfahân, Buhârâ, İfrîkiyye ve Cürcân tarihleri. <strong>Tarih kitapları:</strong> Vâkıdî, Belâzürî, Taberî, İbn A‘sem ve Makdisî’nin eserleri. <strong>Diğer:</strong> İbn Hibbân’ın <em>Meşâhîru ulemâi’l-emsâr</em>’ı, Yâkût’un <em>Mu‘cemü’l-büldân</em>’ı ile <em>TDV İslâm Ansiklopedisi</em> maddeleri (Akgün, <em>Sahâbe Coğrafyası</em>, 22-23).</p>
+        </div>
+        <div class="card">
+          <h3>5. Bölge Tasnifi</h3>
+          <p>İslâm’ın yayıldığı coğrafya on bir bölgede ele alınmıştır: Arap Yarımadası, Kuzey Afrika, Şam, Irak, Anadolu, Akdeniz Adaları, Azerbaycan-Ermenistan, İran, Horasân ve Mâverâünnehr, Hindistan ve Sind, Çin. Anadolu’ya gelen sahâbîlerin daha rahat görülebilmesi için Ermînîye ve Cezîre’nin Anadolu’ya dâhil şehirleri bu bölgelerden çıkarılıp Anadolu’da gösterilmiş; Cezîre ikiye bölünerek Anadolu ve Irak bölgelerine yerleştirilmiştir. Sıralama, Arap Yarımadası’ndan başlayıp coğrafî olarak yakından uzağa doğrudur (Akgün, <em>Sahâbe Coğrafyası</em>, 22, 43).</p>
+        </div>
+        <div class="card">
+          <h3>6. Anadolu İçin Uygulanan Kapsam</h3>
+          <p>Anadolu’ya gelen sahâbî sayısı sınırlı olduğundan buraya gelen, uğrayan veya fethinde ya da kuşatmasında bulunan tüm sahâbîler dikkate alınmıştır. İstanbul seferleri örneğinde olduğu gibi, bir kısmı kaynaklarda geçen, bir kısmı ise folklorik bilgilere dayanılarak sahâbî kabul edilen kişilere de yer verilmiştir; Süheyl Ünver’in <em>İstanbul’da Sahâbe Kabirleri</em> adlı eserinde zikredilen kişiler bunlara örnektir (Akgün, <em>Sahâbe Coğrafyası</em>, 21, 81-82).</p>
+        </div>
+        <div class="card">
+          <h3>7. İstidrak İşaretlemesi</h3>
+          <p>Akgün’ün veri setinde yer alan kayıtlar <strong>Akgün</strong> olarak listelenir. Bu veri setinde bulunmayıp <em>el-İsâbe</em>, <em>Üsdü’l-gâbe</em>, <em>el-İstî‘âb</em>, <em>et-Tabakâtü’l-kübrâ</em> ve diğer klasik kaynaklarda tespit edilen şahıs ve ek yer kayıtları <strong>İstidrak</strong> etiketi, kaynak ibaresi ve Arapça metin delilleriyle birlikte işaretlenir. İstidrak, kitabın kapsamını genişleten bir ekleme olup Akgün’ün kendi kayıtlarının yerine geçmez.</p>
+        </div>
+        <div class="card">
+          <h3>8. Ek Tespitler ve Teşekkür</h3>
+          <p>Dr. Abdülcelil Alpkıray’ın çalışmalarından da kontrollü bir şekilde istifade edilmiştir; kendisine teşekkür ederiz. Anadolu’ya dair tespitler imkân ölçüsünde kaynaklarla karşılaştırılmış; tâbiîn neslinden olduğu sabit olan şahıslara dair olanlar ile isim, tarih veya yer bakımından hatalı olduğu anlaşılanlar alınmamıştır. Yalnız fetih anlatılarına veya yerel rivayete dayanan bilgiler, Anadolu için benimsenen geniş ölçü gereği (bk. 6. madde), dayanağı belirtilerek kaydedilmiştir. Bununla birlikte başka bir yerde vefat ettiği bilinen kimselerin Anadolu’da medfun olduğu kabul edilmemiştir. Bu gruptaki üç kayıt Arapça ibare yerine dayanağın adıyla gösterilmiştir; sahâbîliği tanınmayan iki şahsa ait “Türbe / Rivayet” kayıtları ise tekil sahâbî toplamına katılmamıştır.</p>
+          <p>Alpkıray’ın İran ve çevresine dair tespitlerinde ise her kayıt için kaynak ibaresi aranmış; ibaresi tespit edilemeyenler ile sahâbîliği sabit olmayan şahıslara dair olanlar alınmamıştır.</p>
+          <p><b>Kaynakça</b></p>
+          <ul>
+            <li>Alpkıray, Abdulcelil. “İran Coğrafyasındaki Sahâbe Hareketliliğinin Dijital Konumlandırması”. <i>Akademik Siyer Dergisi</i> 14 (Aralık 2026), 230-271.</li>
+            <li>Alpkıray, Abdulcelil. “Türkiye Coğrafyasında Bulunan Sahâbîler”. <i>Harran İlahiyat Dergisi</i> 55 (Haziran 2026), 184-214. <a href="https://doi.org/10.30623/hij.1853514" target="_blank" rel="noopener">https://doi.org/10.30623/hij.1853514</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>9. Sınırlılıklar</h3>
+          <p>Akgün’ün de belirttiği gibi sahâbe ricâli kitapları sahâbîlerin yerleştiği yerler hakkında yetersiz bilgi verir; bunun bir sebebi, sahâbîlerin birçoğunun bedevî olmasıdır. Bu sebeple çalışma, sahâbenin dağılımı hakkında bir çerçeve çizmeyi amaçlar ve kaynaklarda bilgisi bulunmayan sahâbîleri kapsamaz (Akgün, <em>Sahâbe Coğrafyası</em>, 19, 21, 113). İstidrak taraması da klasik kaynaklarda tespit edilebilen kayıtlarla sınırlıdır ve örnekleme esasına dayanır.</p>
+        </div>`,
+  },
+  en: {
+    pageTitle: 'Geography of the Sahāba | Digital Atlas',
+    metaDesc: 'Digital historical atlas and searchable directory of the Companions based on Hüseyin Akgün’s Sahâbe Coğrafyası and classical tabaqāt sources.',
+    skip: 'Skip to content',
+    brandTitle: 'Geography of the Sahāba',
+    brandSub: 'Digital atlas & directory',
+    navAria: 'Pages',
+    langAria: 'Language selection',
+    navAtlas: 'Geographical Atlas',
+    navDizin: 'Companions Directory',
+    navIstatistik: 'Statistics',
+    navMetodoloji: 'Methodology & Analysis',
+    exportAll: 'Download combined data (CSV)',
+    heroEyebrow: 'Combined digital historical atlas · Akgün & Istidrāk',
+    heroTitle: 'Geography of the Sahāba',
+    heroDesc: 'Explore Prof. Dr. Hüseyin Akgün’s geographical data on the Companions together with istidrāk additions compiled from classical biographical sources (al-Iṣāba, Usd al-ghāba, al-Istīʿāb, al-Ṭabaqāt) under Ibn Ḥajar’s criteria in a single map and directory.',
+    heroCredit: 'Primary data source <strong>Prof. Dr. Hüseyin Akgün</strong> (1999 / 2015) · Istidrāk: <strong>Classical Ṭabaqāt Sources</strong> (Ibn Ḥajar Criteria)',
+    metricsAria: 'Data summary',
+    metricTotal: 'Total records (Akgün + Istidrāk)',
+    metricAkgun: 'Akgün records',
+    metricIstidrak: 'Istidrāk records',
+    metricCenters: 'Centers / cities',
+    atlasTitle: 'Geographical Atlas',
+    atlasSub: 'Select a region or click a center on the map to view its Companion records.',
+    lblAtlasRegion: 'Historical region',
+    clearPersonMap: 'Clear selection ×',
+    mapOverview: 'Overview',
+    mapAnatolia: 'Focus on Anatolia',
+    mapGoogleText: 'Open in Google Maps',
+    mapGoogleHl: 'en',
+    zoomAria: 'Map zoom',
+    zoomOutAria: 'Zoom out',
+    zoomInAria: 'Zoom in',
+    mapAria: 'Geographical distribution of Companion records',
+    mapEmpty: 'No mapped centers with coordinates in this region. Browse the records in the city directory below.',
+    mapLegend: '<i></i>Mapped center <i></i>Selected center <i class="area"></i>Region name (representative point)',
+    mapSourceOk: 'Basemap <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>',
+    mapSourceFail: 'Basemap unavailable. Locations are displayed on the coordinate grid.',
+    openCity: 'Open center records in directory <span aria-hidden="true">→</span>',
+    cityBrowserTitle: 'Cities and other centers',
+    lblCitySearch: 'Search center',
+    citySearchPh: 'e.g., Damascus, Âmid',
+    lblCitySort: 'Sort by',
+    citySortAlpha: 'Alphabetical',
+    citySortCount: 'By record count',
+    alphabetAria: 'Initial letter of center name',
+    allLabel: 'All',
+    allRegions: 'All regions',
+    allCenters: 'All centers',
+    allCategories: 'All relationship types',
+    centerNotFound: 'Center not found',
+    noCoords: ' · No map coordinates',
+    areaNote: name => `${name} is a region name; it aggregates records in which the sources mention “${name}” without specifying a city. Its map position is representative.`,
+    sampleRecords: 'Sample records',
+    companionRecords: 'Companion records',
+    akgunRelTypes: 'Relationship types in Akgün records',
+    istidrakRelTypes: 'Relationship types in Istidrāk records',
+    relTypesAria: 'Relationship types',
+    recordWord: 'records',
+    centerWord: 'centers',
+    istidrakLabel: 'Istidrāk',
+    sourceMissing: 'Source not specified',
+    cityEmpty: 'No centers match your search.',
+    dirTitle: 'Companions Directory',
+    dirSub: 'Search by Companion name, historical excerpt, or classical source. Click a name for full details.',
+    lblDirSearch: 'Search directory',
+    dirSearchPh: 'e.g., Kufa, Damascus, al-Isaba',
+    lblDirRegion: 'Region',
+    lblDirCity: 'Center',
+    lblDirCategory: 'Relationship type',
+    lblDirAuthor: 'Source',
+    authorAll: 'All (Akgün + Istidrāk)',
+    authorAkgun: 'Akgün only',
+    authorIstidrak: 'Istidrāk records only',
+    clearFilters: 'Clear filters',
+    exportFiltered: 'Download results <span aria-hidden="true">↓</span>',
+    dirTableAria: 'Companion records',
+    thName: 'Companion name',
+    thCities: 'Cities visited / settled',
+    thCategory: 'Relationship type',
+    thNote: 'Excerpt / note',
+    thSource: 'Source',
+    dataLabelNote: 'Excerpt',
+    dataLabelSource: 'Source',
+    lblPageSize: 'Per page',
+    prevPage: '← Previous',
+    nextPage: 'Next →',
+    dirNoteAnatolia: 'Anatolia note (Akgün, Sahâbe Coğrafyası, pp. 21, 81–82): Because the number of Companions reaching Anatolia was limited, all who arrived, passed through, joined campaigns, or were recognized through local folkloric traditions are included.',
+    dirNoteDefault: 'Akgün records and Istidrāk records compiled from classical sources (al-Iṣāba, Usd al-ghāba, al-Istīʿāb, al-Ṭabaqāt) are listed together.',
+    dirResults: (total, start, end) => total ? `${format(total)} directory entries · showing ${format(start)}–${format(end)}` : '0 directory entries',
+    dirEmpty: 'No records match your search.',
+    statsTitle: 'Statistics',
+    statsSub: 'Distributions are calculated from Companion–place relationships in the dataset.',
+    statsKpiTotal: 'Total Companion–Place Records',
+    statsKpiUnique: 'Unique Companions',
+    statsKpiMulti: 'Multi-Center Companions (2+ places)',
+    statsKpiDeath: 'Death / Martyrdom Records',
+    statsKpiCenters: 'Centers / Cities',
+    statsRegionTitle: 'Distribution by Region <small>(records · unique companions)</small>',
+    statsRegionAria: 'Distribution by Region',
+    statsCategoryTitle: 'Distribution by Relationship Type',
+    statsCategoryAria: 'Distribution by Relationship Type',
+    statsTopCities: 'Top 15 centers by record count',
+    statsTopPeople: 'Companions recorded in the most centers',
+    pctFmt: p => p < 1 ? '<1%' : Math.round(p) + '%',
+    profileShowMap: 'Show places on map →',
+    profileCloseAria: 'Close profile',
+    profileNote: 'Excerpt',
+    profileNoteSummary: 'Excerpt summary',
+    profileSource: 'Classical source',
+    profileVerify: 'Source verification',
+    personMapTitle: (name, count) => `Selected Companion: <strong>${escapeHtml(name)}</strong> · Places visited (${format(count)})`,
+    markerAreaSuffix: ' (region name)',
+    markerAreaShort: ' (region)',
+    mapCoverage: (vis, regC, cnt, regT) => `${format(vis)} / ${format(regC)} centers · ${format(cnt)} / ${format(regT)} records`,
+    csvHeaders: ['DIRECTORY_NAME', 'SOURCE_NAME', 'PLACE', 'STUDY', 'RELATION_OR_STATUS', 'EXCERPT', 'CLASSICAL_CITATION'],
+    csvFilename: place => `sahaba_${normalize(place || 'geography')}_records.csv`,
+    toastCsv: n => `CSV prepared for ${format(n)} records.`,
+    footerTitle: 'Geography of the Sahāba',
+    footerDesc: 'Prof. Dr. Hüseyin Akgün, <cite>Sahâbe Coğrafyası</cite> (1999 MA Thesis; Gece Kitaplığı, 1st ed., Jan 2015) combined with istidrāk additions compiled from classical ṭabaqāt and historical sources (<em>al-Iṣāba</em>, <em>Usd al-ghāba</em>, <em>al-Istīʿāb</em>, <em>al-Ṭabaqāt al-kubrā</em>) following Ibn Ḥajar’s criteria.',
+    methTitle: 'Methodology & Istidrāk Principles',
+    methLead: 'This atlas builds upon the methodology and dataset of Hüseyin Akgün’s <em>Sahâbe Coğrafyası</em> (Gece Kitaplığı, 2015). Companions and place records absent from Akgün’s study have been separately tagged and added as <strong>istidrāk</strong> (supplemental findings).',
+    methCardsHtml: (akgunN, newN, totalN) => `
+        <div class="card">
+          <h3>1. Research Methodology</h3>
+          <p>The study began by surveying Companion biographical dictionaries (<em>rijāl</em> and <em>ṭabaqāt</em> works), supplemented by local city histories, general chronicles, and other sources. Around 1,500 Companions with known travel or settlement destinations were identified. Including those in the Hejaz, the total reaches roughly 2,000—about one-sixth of all known Companions—while the majority without recorded locations are assumed to have lived primarily in the Hejaz, especially Medina (Akgün, <em>Sahâbe Coğrafyası</em>, p. 21). In this digital atlas, counting each individual once, <span id="stat-new-people">${newN}</span> new Companions from the istidrāk layer have been added to the <span id="stat-akgun-people">${akgunN}</span> Companions transferred from Akgün’s book, yielding <span id="stat-total-people">${totalN}</span> distinct Companions in total.</p>
+        </div>
+        <div class="card">
+          <h3>2. Criterion for Companionship (Ṣuḥba)</h3>
+          <p>Ibn Ḥajar’s <em>al-Iṣāba</em> serves as the primary benchmark for determining Companion status; individuals not mentioned by Ibn Ḥajar but identified as Companions in other sources were also considered (Akgün, <em>Sahâbe Coğrafyası</em>, p. 21). In the <strong>Istidrāk</strong> layer, a stricter filter was applied: only <strong>Section 1</strong> of <em>al-Iṣāba</em> (those whose companionship is established by transmission or renown) and <strong>Section 2</strong> (those who saw the Prophet in childhood) were included, while <strong>Section 3</strong> (<em>mukhaḍramūn</em>) and <strong>Section 4</strong> (those mistakenly counted as Companions) were excluded.</p>
+        </div>
+        <div class="card">
+          <h3>3. Prioritization of Records</h3>
+          <p>Where the number of Companions reaching a locality was small, all who arrived, passed through, or participated in its conquest were recorded. Where numbers were large, priority was given to those who held administrative office or settled there (Akgün, <em>Sahâbe Coğrafyası</em>, p. 21). When a Companion listed in <em>al-Iṣāba</em> had no geographical detail in that work, only the source supplying the place information was cited.</p>
+        </div>
+        <div class="card">
+          <h3>4. Primary Sources</h3>
+          <p><strong>Companion biographies:</strong> Built primarily on <em>al-Iṣāba</em>, with substantial use of <em>Usd al-ghāba</em> (richer in geographical detail) and partial use of <em>al-Istīʿāb</em>, alongside Ibn Saʿd’s <em>al-Ṭabaqāt al-kubrā</em> and Khalīfa b. Khayyāṭ’s <em>Kitāb al-Ṭabaqāt</em>. <strong>City histories:</strong> especially those of Baghdad, Isfahan, Bukhara, Ifrīqiya, and Jurjān. <strong>Chronicles:</strong> works of al-Wāqidī, al-Balādhurī, al-Ṭabarī, Ibn Aʿtham, and al-Maqdisī. <strong>Other:</strong> Ibn Ḥibbān’s <em>Mashāhīr ʿulamāʾ al-amṣār</em>, Yāqūt’s <em>Muʿjam al-buldān</em>, and entries from the <em>TDV İslâm Ansiklopedisi</em> (Akgün, <em>Sahâbe Coğrafyası</em>, pp. 22–23).</p>
+        </div>
+        <div class="card">
+          <h3>5. Regional Classification</h3>
+          <p>The geography of early Islamic expansion is organized into eleven regions: Arabian Peninsula, North Africa, Greater Syria (al-Shām), Iraq, Anatolia, Mediterranean Islands, Azerbaijan–Armenia, Iran, Khorasan &amp; Transoxiana, India &amp; Sind, and China. To make Companions who entered Anatolia easier to examine, Anatolian cities of Armīniya and al-Jazīra were reassigned to Anatolia, with al-Jazīra divided between Anatolia and Iraq. The regions are ordered geographically outward from the Arabian Peninsula (Akgün, <em>Sahâbe Coğrafyası</em>, pp. 22, 43).</p>
+        </div>
+        <div class="card">
+          <h3>6. Scope Applied to Anatolia</h3>
+          <p>Because relatively few Companions reached Anatolia, all who arrived, passed through, or took part in conquests or sieges were included. As in the Constantinople campaigns, figures attested in classical sources as well as those recognized through local folkloric tradition—such as those noted in Süheyl Ünver’s <em>İstanbul’da Sahâbe Kabirleri</em>—were included (Akgün, <em>Sahâbe Coğrafyası</em>, pp. 21, 81–82).</p>
+        </div>
+        <div class="card">
+          <h3>7. Istidrāk Tagging</h3>
+          <p>Entries originating from Akgün’s dataset are tagged <strong>Akgün</strong>. Companions and additional place records not present in Akgün’s work—identified in <em>al-Iṣāba</em>, <em>Usd al-ghāba</em>, <em>al-Istīʿāb</em>, <em>al-Ṭabaqāt al-kubrā</em>, and other classical works—are marked with the <strong>Istidrāk</strong> badge along with citations and Arabic textual evidence. Istidrāk expands the scope of the book without replacing Akgün’s own records.</p>
+        </div>
+        <div class="card">
+          <h3>8. Additional Findings &amp; Acknowledgments</h3>
+          <p>Dr. Abdülcelil Alpkıray’s studies were also consulted with verification; we extend our thanks to him. Findings concerning Anatolia were cross-checked against classical sources wherever possible; entries belonging to confirmed Successors (<em>tābiʿūn</em>) or containing errors of name, date, or place were excluded. Reports resting solely on conquest narratives or local tradition were retained with their basis specified, in accordance with the broader scope adopted for Anatolia (see item 6). However, individuals known to have died elsewhere were not treated as buried in Anatolia. Three entries in this group list the source authority in place of an Arabic excerpt, and two “Shrine / Local Tradition” entries for figures without recognized Companion status are excluded from the unique Companion count.</p>
+          <p>For Alpkıray’s findings on Iran and its surroundings, a classical textual excerpt was required for every record; entries lacking an identifiable excerpt or established Companion status were excluded.</p>
+          <p><b>Bibliography</b></p>
+          <ul>
+            <li>Alpkıray, Abdulcelil. “İran Coğrafyasındaki Sahâbe Hareketliliğinin Dijital Konumlandırması”. <i>Akademik Siyer Dergisi</i> 14 (December 2026), 230–271.</li>
+            <li>Alpkıray, Abdulcelil. “Türkiye Coğrafyasında Bulunan Sahâbîler”. <i>Harran İlahiyat Dergisi</i> 55 (June 2026), 184–214. <a href="https://doi.org/10.30623/hij.1853514" target="_blank" rel="noopener">https://doi.org/10.30623/hij.1853514</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>9. Limitations</h3>
+          <p>As Akgün notes, Companion biographical dictionaries provide incomplete data on places of settlement, partly because many Companions were bedouin. Accordingly, the study aims to outline a framework of the Companions’ geographical dispersion and does not cover those without recorded location data (Akgün, <em>Sahâbe Coğrafyası</em>, pp. 19, 21, 113). Likewise, the istidrāk survey is limited to records identifiable in classical sources and follows a sampling approach.</p>
+        </div>`,
+  },
+};
+
+function detectInitialLang() {
+  try {
+    const param = new URLSearchParams(location.search).get('lang');
+    if (param === 'en' || param === 'tr') return param;
+    const saved = localStorage.getItem('sahabe_atlas_lang');
+    if (saved === 'en' || saved === 'tr') return saved;
+  } catch {}
+  return 'tr';
+}
+
+let currentLang = detectInitialLang();
+let collator = new Intl.Collator(currentLang === 'en' ? 'en' : 'tr', { sensitivity: 'base' });
+let numbers = new Intl.NumberFormat(currentLang === 'en' ? 'en-US' : 'tr-TR');
+const t = () => I18N[currentLang];
 const format = value => numbers.format(value);
+const categoryLabel = value => currentLang === 'en' ? (CATEGORY_EN[value] || value) : value;
+const cityNoteText = city => currentLang === 'en' ? (CITY_NOTES_EN[city.name] || city.note || '') : (city.note || '');
+
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
 ));
@@ -503,6 +949,9 @@ const SEARCH_WORD_MAP = new Map(Object.entries({
   ebi: 'ebu', eba: 'ebu',
   bekir: 'bekr', osman: 'usman', ayse: 'aise', hasan: 'hasen', huseyin: 'huseyn',
   abdillah: 'abdullah', mesut: 'mesud', omar: 'omer',
+  abu: 'ebu', uthman: 'usman', umar: 'omer', aisha: 'aise', husayn: 'huseyn', hussein: 'huseyn',
+  bakr: 'bekr', khalid: 'halid', muawiya: 'muaviye', hurayra: 'hureyre', dharr: 'zerr',
+  masud: 'mesud', zubayr: 'zubeyr', salman: 'selman', anas: 'enes',
 }));
 const SEARCH_STOPWORDS = new Set(['hz', 'hazreti', 'hazret']);
 const searchKeyCache = new Map();
@@ -577,12 +1026,27 @@ const personAliases = name => {
 };
 // Merkezlerin Türkçede yaygın adları.
 const CITY_ALIASES = {
-  "Beytü’l-Makdis": ['Kudüs', 'Beytülmakdis', 'Îliyâ'], 'Haleb': ['Halep'], 'Semerkand': ['Semerkant'],
-  'Neysâbûr': ['Nişabur', 'Nişâpûr'], 'Endelüs': ['Endülüs'], 'Ermîniye': ['Ermenistan'], 'İfrîkiyye': ['Afrika', 'Tunus'],
-  "Bâbü’l-Ebvâb (Derbend)": ['Derbent'], 'Trablusgarb': ['Trablusgarp', 'Trablus'], 'Atrâbülüs': ['Trablus'],
-  'Âmid (Diyarbakır)': ['Diyarbekir'], 'Urfa (er-Ruhâ)': ['Şanlıurfa', 'Ruha'], 'Maraş': ['Kahramanmaraş'],
-  'Dımaşk': ['Dımeşk'], 'Taberiyye': ['Taberiye'], 'Cürcân': ['Gürgan', 'Cürcan'], 'Habeşistân': ['Habeşistan', 'Etiyopya'],
-  'Tüster': ['Şuşter'], 'Sûs': ['Şuş'], 'Fustât': ['Kahire'], 'Kaysâriye': ['Kayseriyye'],
+  "Beytü’l-Makdis": ['Kudüs', 'Beytülmakdis', 'Îliyâ', 'Jerusalem', 'Bayt al-Maqdis'],
+  'Haleb': ['Halep', 'Aleppo'], 'Semerkand': ['Semerkant', 'Samarkand'],
+  'Neysâbûr': ['Nişabur', 'Nişâpûr', 'Nishapur'], 'Endelüs': ['Endülüs', 'Andalusia', 'al-Andalus'],
+  'Ermîniye': ['Ermenistan', 'Armenia'], 'İfrîkiyye': ['Afrika', 'Tunus', 'Ifriqiya', 'Tunisia'],
+  "Bâbü’l-Ebvâb (Derbend)": ['Derbent', 'Derbend'], 'Trablusgarb': ['Trablusgarp', 'Trablus', 'Tripoli'],
+  'Atrâbülüs': ['Trablus', 'Tripoli'], 'Âmid (Diyarbakır)': ['Diyarbekir', 'Diyarbakir', 'Amid'],
+  'Urfa (er-Ruhâ)': ['Şanlıurfa', 'Ruha', 'Edessa'], 'Maraş': ['Kahramanmaraş', 'Marash'],
+  'Dımaşk': ['Dımeşk', 'Damascus'], 'Taberiyye': ['Taberiye', 'Tiberias'],
+  'Cürcân': ['Gürgan', 'Cürcan', 'Jurjan', 'Gorgan'], 'Habeşistân': ['Habeşistan', 'Etiyopya', 'Abyssinia', 'Ethiopia'],
+  'Tüster': ['Şuşter', 'Shushtar'], 'Sûs': ['Şuş', 'Susa'], 'Fustât': ['Kahire', 'Fustat', 'Cairo'],
+  'Kaysâriye': ['Kayseriyye', 'Caesarea'], 'Mısır': ['Egypt'], 'Şam': ['Syria', 'Levant', 'Sham'],
+  'Filistin': ['Palestine'], 'Ürdün': ['Jordan'], 'Irâk': ['Iraq'], 'Kûfe': ['Kufa'],
+  'Mekke': ['Mecca'], 'Medîne': ['Medina'], 'Tâif': ['Taif'], 'Bahreyn': ['Bahrain'], 'Umân': ['Oman'],
+  'Hadramût': ['Hadramawt'], 'Necd': ['Najd'], 'Humus': ['Homs'], 'Hamâ': ['Hama'], 'Gazze': ['Gaza'],
+  'Antakya': ['Antioch'], 'İskenderiye': ['Alexandria'], 'İstanbul': ['Istanbul', 'Constantinople'],
+  'İznik': ['Iznik', 'Nicaea'], 'İzmir ve Ege Adaları': ['Izmir', 'Smyrna', 'Aegean'],
+  'Ammûriye': ['Amorium'], 'Nusaybîn': ['Nisibis'], 'Kıbrıs': ['Cyprus'], 'Rodos': ['Rhodes'],
+  'Girit': ['Crete'], 'Sicilya': ['Sicily'], 'Horâsân': ['Khorasan'], 'Fâris': ['Fars', 'Persia'],
+  'Buhârâ': ['Bukhara'], 'Merv': ['Marw'], 'Herât': ['Herat'], 'Belh': ['Balkh'],
+  'Isfahân': ['Isfahan'], 'Rey': ['Rayy'], 'Musul': ['Mosul'], 'Bağdâd': ['Baghdad'],
+  'Hind': ['India'], 'Çin': ['China'], 'Azerbaycan': ['Azerbaijan'], 'Rûm (Anadolu)': ['Anatolia', 'Byzantium'],
 };
 // Merkezlerin Arapça adları (merkez araması ve dizin için).
 const CITY_AR = {"Aden":"عدن","Ahlât":"خلاط","Akkâ":"عكا","Amevâs":"عمواس","Âmid (Diyarbakır)":"آمد","Ammân":"عمان","Ammûriye":"عمورية","Ankara":"أنقرة","Antakya":"أنطاكية","Arîş":"العريش","Askalân":"عسقلان","Aynu’l-Verde":"عين الوردة","Aynu’t-Temr":"عين التمر","Azerbaycan":"أذربيجان","Bâbü’l-Ebvâb (Derbend)":"باب الأبواب الدربند","Bâdiye (Basra)":"بادية البصرة","Bâdiye (Yemâme)":"بادية اليمامة","Bahreyn":"البحرين","Ba‘lbek":"بعلبك","Basra":"البصرة","Belencer":"بلنجر","Belh":"بلخ","Belkâ’":"البلقاء","Benzert":"بنزرت","Berellüs":"البرلس","Berze‘a":"برذعة","Beylekân":"بيلقان","Beytü Cibrîn":"بيت جبرين","Beytü’l-Makdis":"بيت المقدس القدس إيلياء","Birecik":"البيرة","Bitlis":"بدليس","Buhârâ":"بخارى","Busrâ":"بصرى","Butâh":"البطاح","Büst":"بست","Câbiye":"الجابية","Celûlâ’":"جلولاء","Cened":"الجند","Cerbe":"جربة","Cerîd":"الجريد","Cezîre":"الجزيرة","Cîlân":"جيلان","Cizre":"جزيرة ابن عمر","Cundîşâpûr":"جنديسابور","Cûr (Erdeşîr Hurre)":"جور","Cureş":"جرش","Cûzcân":"الجوزجان","Cürcân":"جرجان","Çin":"الصين","Dârâ":"دارا","Dâriyyâ":"داريا","Debâ":"دبا","Deylem":"الديلم","Dımaşk":"دمشق","Dimyât":"دمياط","Dînever":"الدينور","Dongola":"دنقلة","Dûmetü’l-Cendel":"دومة الجندل","Ecnâdeyn":"أجنادين","Ehvâz":"الأهواز","Enbâr":"الأنبار","Endelüs":"الأندلس","Erdebîl":"أردبيل","Ermîniye":"أرمينية","Erracân":"أرجان","Ervâd":"أرواد","Erzen":"أرزن","Erzurum (Kalîkalâ’)":"قاليقلا","Fâris":"فارس","Fayyûm":"الفيوم","Fedek":"فدك","Feramâ":"الفرما","Fihl":"فحل","Filistin":"فلسطين","Fustât":"الفسطاط","Girit (İkrîtiş)":"إقريطش كريت","Habeşistân":"الحبشة","Hâbûr":"الخابور","Hadramût":"حضرموت","Haleb":"حلب","Harrân":"حران","Hasankeyf":"حصن كيفا","Havlân":"خولان","Havrân":"حوران","Hecer":"هجر","Hemdân":"همدان","Hemezân":"همذان","Herât":"هراة","Hicr":"الحجر","Hind":"الهند","Hîre":"الحيرة","Hît":"هيت","Horâsân":"خراسان","Hulvân":"حلوان","Humus":"حمص","Hûzistân":"خوزستان","Irâk":"العراق","Isfahân":"أصبهان أصفهان","Istahr":"إصطخر","İfrîkiyye":"إفريقية","İskenderiye":"الإسكندرية","İstanbul":"القسطنطينية","İznik":"نيقية","Kâbil":"كابل","Kâdisiye":"القادسية","Karkîsiyâ’":"قرقيسياء","Kâşân":"قاشان","Kayrevân":"القيروان","Kaysâriye":"قيسارية","Kazvîn":"قزوين","Kemah":"كماخ","Kerbelâ’":"كربلاء","Kıbrıs":"قبرس قبرص","Kınnesrîn":"قنسرين","Kirmân":"كرمان","Kûfe":"الكوفة","Kum":"قم","Kûmis":"قومس","Lazkiye":"اللاذقية","Mağrib":"المغرب","Mâkisîn":"ماكسين","Malatya":"ملطية","Maraş":"مرعش","Medâin":"المدائن","Menbic":"منبج","Mercü’s-Suffar":"مرج الصفر","Mercü Râhıt":"مرج راهط","Me’rib":"مأرب","Merv":"مرو","Meysân":"ميسان","Meyyâfârıkîn (Silvan)":"ميافارقين","Mısır":"مصر","Mizze":"المزة","Mûkân":"موقان","Musul":"الموصل","Mu’te":"مؤتة","Mükrân":"مكران","Necd":"نجد","Necrân":"نجران","Nehâvend":"نهاوند","Nehrevân":"النهروان","Neysâbûr":"نيسابور","Ninova":"نينوى","Nûbe":"النوبة","Nusaybîn":"نصيبين","Rahhac":"الرخج","Rakka":"الرقة","Rebeze":"الربذة","Remle":"الرملة","Rey":"الري","Rodos":"رودس","Rûm (Anadolu)":"الروم","Sabrâte":"صبراتة","Sa‘îd":"الصعيد","San‘â (Şam)":"صنعاء دمشق","San‘â (Yemen)":"صنعاء","Semerkand":"سمرقند","Serahs":"سرخس","Sevâd":"السواد","Sıffîn":"صفين","Sicilya":"صقلية","Sicistân":"سجستان","Sincâr":"سنجار","Sûs":"السوس","Sübeytıla":"سبيطلة","Sümeysât":"سميساط","Şam":"الشام","Şeyzer":"شيزر","Şimşât":"شمشاط","Şîrâz":"شيراز","Taberistân":"طبرستان","Taberiyye":"طبرية","Tâif":"الطائف","Tebûk":"تبوك","Tevvec":"توج","Tiflîs":"تفليس","Tikrît":"تكريت","Tinnîs":"تنيس","Trablusgarb":"طرابلس الغرب","Tuhâristân":"طخارستان","Tüster":"تستر","Umân":"عمان","Urfa (er-Ruhâ)":"الرها","Übülle":"الأبلة","Ürdün":"الأردن","Vâdilkurâ":"وادي القرى","Vâsıt":"واسط","Veddân":"ودان","Yemâme":"اليمامة","Yemen":"اليمن","Yermûk":"اليرموك","Zâbülistân":"زابلستان","Zebîd":"زبيد","Zencân":"زنجان","Zerenc":"زرنج","Berka":"برقة","Adıyaman":"أديامان (حصن منصور)","Behrûc":"بهروج","Bingöl (Çapakçur)":"بنغول (جباقجور)","Bucre":"بجرة","Erdek":"أردك","Esâvid":"أساود","Ferâvende":"فراونده","Kâsânîn":"كاسانين","Mihrecân":"مهرجان","Razzân":"رزّان","Râviye":"راوية","Rûze":"روزة","Sakarya":"سقاريا","Seref":"سرف","Tahâ":"طحا","Taylesân":"طيلسان","Tihâne":"تهانة","Tillo":"تلّو","Uhud":"أحد","İzmir ve Ege Adaları":"إزمير وجزر إيجه","Şerhûs":"شرحوس","Cebele":"جبلة","Aynu Şems":"عين شمس","Zevîle":"زويلة","Cerme":"جرمة","Veddân (Fizan)":"ودان","Şehrizor":"شهرزور","Nesâ":"نسا","Zâtü’s-Savârî":"ذات الصواري","Missîsa":"المصيصة","Hades":"الحدث","Zibatra":"زبطرة","Cürcûme":"الجرجومة","Bâcüneys":"باجنيس","Erciş":"أرجيش","Müks (Bahçesaray)":"مكس","Bagrevend":"بغروند","Sirac Tayr":"سراج طير","Şevşit (Şavşat)":"شوشت","Siirt (İs‘ird)":"إسعرد","Kayseri":"قيسارية","Tâbeseyn":"الطبسان","Ebher":"أبهر","Kirmanşâh":"قرميسين","Mâsebezân":"ماسبذان","Destebâ":"دستبى","Sîrcân":"السيرجان","Râmhürmüz":"رامهرمز","Kâzerûn":"كازرون","Nûbendecân":"النوبندجان","Sâbûr":"سابور"};
@@ -610,11 +1074,11 @@ const sortName = value => value.replace(/[âîûÂÎÛ]/g, ch => (
   { â: 'a', î: 'i', û: 'u', Â: 'A', Î: 'İ', Û: 'U' }[ch]
 )).replace(/['‘’ʼʿ]/g, '');
 const compare = (a, b) => collator.compare(sortName(a), sortName(b));
-const letter = value => sortName(value).charAt(0).toLocaleUpperCase('tr');
-const regionLabel = value => value.replace(/^\d+\. /, '');
+const letter = value => sortName(value).charAt(0).toLocaleUpperCase(currentLang === 'en' ? 'en' : 'tr');
+const regionLabel = value => currentLang === 'en' ? (REGION_EN[value] || value.replace(/^\d+\. /, '')) : value.replace(/^\d+\. /, '');
 const bump = (map, key) => map.set(key, (map.get(key) || 0) + 1);
 const byCount = (a, b) => b[1] - a[1] || compare(a[0], b[0]);
-const sourceLabel = value => value || 'Kaynak belirtilmemiş';
+const sourceLabel = value => value || t().sourceMissing;
 const ANATOLIA = '5. Anadolu';
 
 const centers = new Map();
@@ -665,7 +1129,7 @@ const rankedCities = [...cities].sort((a, b) => (b.rows.length + (comparisonPlac
 const orderedRegions = [...regions].sort((a, b) => parseInt(a[0], 10) - parseInt(b[0], 10));
 const rankedCategories = [...categories].sort(byCount);
 const mapped = cities.filter(city => Array.isArray(city.coords));
-const state = { selectedPerson: null, region: '', letter: '', city: centers.get('İstanbul') || cities[0], page: 1, sort: 0, sortOrder: 1 };
+const state = { selectedPerson: null, region: '', letter: '', city: centers.get('İstanbul') || cities[0], page: 1, sort: 0, sortOrder: 1, openProfile: null, landStatus: null };
 const directoryFields = ['search', 'region', 'city', 'category', 'directory-author'].map($);
 const arabicData = JSON.parse($('arabic-data')?.textContent || '{}');
 function arabicBadge(name) {
@@ -767,7 +1231,7 @@ function entryButton(entry) {
 }
 
 function sourceTags(entry) {
-  return [entry.atlasRows.length ? `<span class="tag author-tag">Akgün</span>` : '', entry.istidrak.length ? `<span class="tag author-tag istidrak-tag">İstidrak</span>` : ''].filter(Boolean).join(' ');
+  return [entry.atlasRows.length ? `<span class="tag author-tag">Akgün</span>` : '', entry.istidrak.length ? `<span class="tag author-tag istidrak-tag">${escapeHtml(t().istidrakLabel)}</span>` : ''].filter(Boolean).join(' ');
 }
 
 function selectOptions(select, placeholder, items) {
@@ -779,23 +1243,25 @@ function renderCityOptions() {
   const previous = $('city').value;
   const region = $('region').value;
   const available = cities.filter(city => !region || city.region === region);
-  selectOptions($('city'), 'Tüm merkezler', available.map(city => [city.name, city.name]));
+  selectOptions($('city'), t().allCenters, available.map(city => [city.name, city.name]));
   if (available.some(city => city.name === previous)) $('city').value = previous;
 }
 
 function renderCityDetail() {
+  const L = t();
   const city = state.city;
   $('open-city').disabled = !city;
   if (!city) {
-    $('city-detail').innerHTML = '<h3 id="city-title">Merkez bulunamadı</h3>';
+    $('city-detail').innerHTML = `<h3 id="city-title">${escapeHtml(L.centerNotFound)}</h3>`;
     return;
   }
   const tags = [...city.counts].sort(byCount).map(([name, count]) =>
-    `<li class="tag">${escapeHtml(name)} · ${format(count)}</li>`).join('');
+    `<li class="tag">${escapeHtml(categoryLabel(name))} · ${format(count)}</li>`).join('');
   const areaNote = REGION_AREAS.has(city.name)
-    ? `<p class="city-note">${escapeHtml(city.name)} bir bölge adıdır; kaynakta şehir belirtilmeden “${escapeHtml(city.name)}” denilen kayıtları toplar. Haritadaki konum temsilîdir.</p>`
+    ? `<p class="city-note">${escapeHtml(L.areaNote(city.name))}</p>`
     : '';
-  const note = areaNote + (city.note ? `<p class="city-note">${escapeHtml(city.note)}</p>` : '');
+  const localizedNote = cityNoteText(city);
+  const note = areaNote + (localizedNote ? `<p class="city-note">${escapeHtml(localizedNote)}</p>` : '');
   const pilotCount = comparisonPlaces.get(city.name)?.length || 0;
   const merged = pilotCount ? mergedPlaces.get(city.name) : null;
   const preview = merged ? [...merged.filter(entry => entry.istidrak.length).slice(0, 6),
@@ -804,40 +1270,42 @@ function renderCityDetail() {
     .map(entry => `<li>${entryButton(entry)} <span class="author-tags">${sourceTags(entry)}</span></li>`).join('')
     : city.rows.slice(0, 12).map(([name, , , source]) =>
       `<li>${personButton(name)}<br><span class="small">${escapeHtml(sourceLabel(source))}</span></li>`).join('');
-  const caption = (merged?.length || city.rows.length) > 12 ? 'Örnek kayıtlar' : 'Sahâbe kayıtları';
+  const caption = (merged?.length || city.rows.length) > 12 ? L.sampleRecords : L.companionRecords;
   const citySummary = merged
-    ? (city.rows.length ? `Akgün ${format(city.rows.length)} · İstidrak ${format(pilotCount)}` : `İstidrak ${format(pilotCount)} kayıt`)
-    : `${format(city.rows.length)} kayıt`;
+    ? (city.rows.length ? `Akgün ${format(city.rows.length)} · ${L.istidrakLabel} ${format(pilotCount)}` : `${L.istidrakLabel} ${format(pilotCount)} ${L.recordWord}`)
+    : `${format(city.rows.length)} ${L.recordWord}`;
   let tagHtml = '';
   if (tags) {
-    tagHtml = `${merged ? '<p class="small city-tag-label">Akgün kayıtlarındaki ilişki türleri</p>' : ''}<ul class="tag-list" aria-label="İlişki türleri">${tags}</ul>`;
+    tagHtml = `${merged ? `<p class="small city-tag-label">${escapeHtml(L.akgunRelTypes)}</p>` : ''}<ul class="tag-list" aria-label="${escapeHtml(L.relTypesAria)}">${tags}</ul>`;
   } else if (pilotCount) {
     const istCounts = new Map();
     for (const item of comparisonPlaces.get(city.name) || []) bump(istCounts, item.category || 'İstidrak');
-    const istTags = [...istCounts].sort(byCount).map(([name, count]) => `<li class="tag">${escapeHtml(name)} · ${format(count)}</li>`).join('');
-    tagHtml = `<p class="small city-tag-label">İstidrak kayıtlarındaki ilişki türleri</p><ul class="tag-list" aria-label="İlişki türleri">${istTags}</ul>`;
+    const istTags = [...istCounts].sort(byCount).map(([name, count]) => `<li class="tag">${escapeHtml(categoryLabel(name))} · ${format(count)}</li>`).join('');
+    tagHtml = `<p class="small city-tag-label">${escapeHtml(L.istidrakRelTypes)}</p><ul class="tag-list" aria-label="${escapeHtml(L.relTypesAria)}">${istTags}</ul>`;
   }
   $('city-detail').innerHTML = `<p class="kicker">${escapeHtml(regionLabel(city.region))}</p>
     <h3 id="city-title" tabindex="-1">${escapeHtml(city.name)}</h3>
-    <p class="small">${citySummary}${city.coords ? '' : ' · Harita konumu yok'}</p>
+    <p class="small">${citySummary}${city.coords ? '' : L.noCoords}</p>
     ${note}${tagHtml}
-    <h4 class="small">${caption}</h4><ul class="detail-list">${examples}</ul>`;
+    <h4 class="small">${escapeHtml(caption)}</h4><ul class="detail-list">${examples}</ul>`;
 }
 
 function renderCityBrowser() {
+  const L = t();
   const query = searchTokens($('city-search').value);
   const available = cities.filter(city => (!state.region || city.region === state.region) && matchesSearch(citySearchText(city.name), query));
   const letters = [...new Set(available.map(city => letter(city.name)))].sort(collator.compare);
   if (!letters.includes(state.letter)) state.letter = '';
   $('alphabet').innerHTML = ['', ...letters].map(char =>
-    `<button class="button" data-letter="${escapeHtml(char)}" aria-pressed="${char === state.letter}">${escapeHtml(char || 'Tümü')}</button>`
+    `<button class="button" data-letter="${escapeHtml(char)}" aria-pressed="${char === state.letter}">${escapeHtml(char || L.allLabel)}</button>`
   ).join('');
   const rows = available.filter(city => !state.letter || letter(city.name) === state.letter);
   if ($('city-sort').value === 'count') rows.sort((a, b) => cityCount(b) - cityCount(a) || compare(a.name, b.name));
-  $('city-count').textContent = `${format(rows.length)} merkez`;
+  else rows.sort((a, b) => compare(a.name, b.name));
+  $('city-count').textContent = `${format(rows.length)} ${L.centerWord}`;
   $('city-grid').innerHTML = rows.map(city =>
-    `<button class="button" data-city="${escapeHtml(city.name)}" aria-pressed="${city === state.city}"><span>${escapeHtml(city.name)}</span><small>${format(cityCount(city))} kayıt</small></button>`
-  ).join('') || '<p class="empty">Aramanıza uygun merkez bulunamadı.</p>';
+    `<button class="button" data-city="${escapeHtml(city.name)}" aria-pressed="${city === state.city}"><span>${escapeHtml(city.name)}</span><small>${format(cityCount(city))} ${L.recordWord}</small></button>`
+  ).join('') || `<p class="empty">${escapeHtml(L.cityEmpty)}</p>`;
 }
 
 function chooseCity(city) {
@@ -882,7 +1350,8 @@ function directoryEntries() {
 function mergedRow(entry, place) {
   const center = centers.get(place);
   const locality = entry.atlasRows.length ? place : entry.istidrak[0].place;
-  const category = [...new Set(entry.atlasRows.map(row => row[5]))].join(' · ') || entry.istidrak[0]?.category || 'İstidrak';
+  const rawCats = entry.atlasRows.length ? [...new Set(entry.atlasRows.map(row => row[5]))] : [entry.istidrak[0]?.category || 'İstidrak'];
+  const category = rawCats.map(categoryLabel).join(' · ');
   const note = entry.atlasRows.find(row => row[2])?.[2] || entry.istidrak[0]?.evidence?.[0]?.[0] || '—';
   const istidrakCit = (() => {
     const seen = new Set(), out = [];
@@ -906,8 +1375,8 @@ function mergedRow(entry, place) {
     : '';
   return `<tr><td>${entryButton(entry)}${arabicBadge(entry.name)}</td>
     <td><span class="primary-city">${escapeHtml(primaryCity)}</span>${primaryCenter ? `<br><span class="small">${escapeHtml(regionLabel(primaryCenter.region))}</span>` : ''}${otherHtml}</td>
-    <td><span class="tag">${escapeHtml(category)}</span></td><td data-label="İbare">${escapeHtml(note)}</td>
-    <td data-label="Kaynak"><div class="author-tags">${sourceTags(entry)}</div>${citPreview ? `<br><span class="small">${escapeHtml(citPreview)}</span>` : ''}</td></tr>`;
+    <td><span class="tag">${escapeHtml(category)}</span></td><td data-label="${escapeHtml(t().dataLabelNote)}">${escapeHtml(note)}</td>
+    <td data-label="${escapeHtml(t().dataLabelSource)}"><div class="author-tags">${sourceTags(entry)}</div>${citPreview ? `<br><span class="small">${escapeHtml(citPreview)}</span>` : ''}</td></tr>`;
 }
 
 function renderDirectory() {
@@ -915,14 +1384,14 @@ function renderDirectory() {
   const author = $('directory-author').value;
   const isAnatolia = $('region').value === ANATOLIA;
   $('directory-source-note').hidden = author === 'akgun' && !isAnatolia;
-  $('directory-source-note').textContent = $('region').value === '5. Anadolu' ? 'Anadolu notu (Akgün, Sahâbe Coğrafyası, 21, 81-82): Sahâbî sayısı sınırlı olduğu için buraya gelen, uğrayan, sefere katılanlar ve folklorik bilgilere dayanılarak sahâbî kabul edilenler de dâhil edilmiştir.' : 'Akgün kayıtları ile klasik kaynaklardan (el-İsâbe, Üsdü’l-gâbe, el-İstî‘âb, et-Tabakât) derlenen İstidrak kayıtları birleşik olarak listelenir.';
+  const L = t();
+  $('directory-source-note').textContent = isAnatolia ? L.dirNoteAnatolia : L.dirNoteDefault;
   const size = Number($('page-size').value);
   const pages = Math.max(1, Math.ceil(rows.length / size));
   state.page = Math.min(pages, Math.max(1, state.page));
   const start = (state.page - 1) * size;
   const end = Math.min(start + size, rows.length);
-  const unit = 'dizin girdisi';
-  $('results-count').textContent = rows.length ? `${format(rows.length)} ${unit} · ${format(start + 1)}–${format(end)} gösteriliyor` : `0 ${unit}`;
+  $('results-count').textContent = L.dirResults(rows.length, start + 1, end);
   $('page-label').textContent = `${state.page} / ${pages}`;
   $('prev').disabled = state.page === 1;
   $('next').disabled = state.page === pages;
@@ -932,7 +1401,7 @@ function renderDirectory() {
     else button.parentElement.removeAttribute('aria-sort');
   }
   const html = rows.slice(start, end).map(entry => mergedRow(entry, entry.place));
-  const emptyText = 'Aramanıza uygun kayıt bulunamadı.';
+  const emptyText = L.dirEmpty;
   $('directory-rows').innerHTML = html.join('') || `<tr><td colspan="5" class="results-empty">${emptyText}</td></tr>`;
 }
 
@@ -944,23 +1413,25 @@ function resetDirectory(city = '') {
   renderDirectory();
 }
 
-function openProfile(person, sourceId) {
+function openProfile(person, sourceId, reopen = true) {
+  const L = t();
+  state.openProfile = { person, sourceId };
   const items = [...(people.get(person) || [])].sort((a, b) => compare(a[1], b[1]));
   const pilot = (linkedByPerson.get(person) && linkedByPerson.get(person).length) ? linkedByPerson.get(person) : (sourceId && istidrakById.get(sourceId) ? [istidrakById.get(sourceId)] : []);
   $('profile-name').textContent = person;
-  $('profile-summary').textContent = [items.length ? `Akgün · ${format(items.length)} kayıt` : '', pilot.length ? `İstidrak · ${format(pilot.length)} kayıt` : ''].filter(Boolean).join(' · ');
+  $('profile-summary').textContent = [items.length ? `Akgün · ${format(items.length)} ${L.recordWord}` : '', pilot.length ? `${L.istidrakLabel} · ${format(pilot.length)} ${L.recordWord}` : ''].filter(Boolean).join(' · ');
   const atlas = items.map(([, city, note, source, region, category]) => `<article>
-    <h3>${escapeHtml(city)} <span class="tag author-tag">Akgün</span></h3><p class="small">${escapeHtml(regionLabel(region))} · ${escapeHtml(category)}</p>
-    <p><strong>İbare</strong> ${escapeHtml(note || '—')}</p>
-    <p><strong>Klasik kaynak</strong> ${escapeHtml(sourceLabel(source))}</p></article>`).join('');
+    <h3>${escapeHtml(city)} <span class="tag author-tag">Akgün</span></h3><p class="small">${escapeHtml(regionLabel(region))} · ${escapeHtml(categoryLabel(category))}</p>
+    <p><strong>${escapeHtml(L.profileNote)}</strong> ${escapeHtml(note || '—')}</p>
+    <p><strong>${escapeHtml(L.profileSource)}</strong> ${escapeHtml(sourceLabel(source))}</p></article>`).join('');
   const evidence = pilot.map(item => `<article>
-    <h3>${escapeHtml(item.place)} <span class="tag author-tag istidrak-tag">İstidrak</span></h3>
-    <p class="small">${escapeHtml(regionLabel(item.region || ''))} · ${escapeHtml(item.category || 'İstidrak')}</p>
-    ${item.evidence.map(([note, source]) => `<p><strong>İbare özeti</strong> ${escapeHtml(note || '—')}</p><p><strong>Klasik kaynak</strong> ${escapeHtml(source)}</p>`).join('')}
-    ${item.verificationNote ? `<p><strong>Kaynak kontrolü</strong> ${escapeHtml(item.verificationNote)}</p>` : ''}
+    <h3>${escapeHtml(item.place)} <span class="tag author-tag istidrak-tag">${escapeHtml(L.istidrakLabel)}</span></h3>
+    <p class="small">${escapeHtml(regionLabel(item.region || ''))} · ${escapeHtml(categoryLabel(item.category || 'İstidrak'))}</p>
+    ${item.evidence.map(([note, source]) => `<p><strong>${escapeHtml(L.profileNoteSummary)}</strong> ${escapeHtml(note || '—')}</p><p><strong>${escapeHtml(L.profileSource)}</strong> ${escapeHtml(source)}</p>`).join('')}
+    ${item.verificationNote ? `<p><strong>${escapeHtml(L.profileVerify)}</strong> ${escapeHtml(item.verificationNote)}</p>` : ''}
   </article>`).join('');
   $('profile-rows').innerHTML = atlas + evidence;
-    const allPersonPlaces = [...new Set([
+  const allPersonPlaces = [...new Set([
     ...items.map(r => r[1]),
     ...pilot.map(p => p.place),
     ...((linkedByPerson.get(person) || []).map(p => p.place))
@@ -970,7 +1441,7 @@ function openProfile(person, sourceId) {
     showMapBtn.hidden = !allPersonPlaces.length;
     showMapBtn.onclick = () => showPersonOnMap(person, allPersonPlaces);
   }
-  $('profile').showModal();
+  if (reopen && !$('profile').open) $('profile').showModal();
 }
 
 function showPersonOnMap(personName, placesList) {
@@ -992,7 +1463,7 @@ function renderPersonMapBanner() {
   }
   banner.hidden = false;
   const pls = [...state.selectedPerson.places];
-  $('person-map-title').innerHTML = `Seçili Sahâbî: <strong>${escapeHtml(state.selectedPerson.name)}</strong> · Gittiği yerler (${pls.length})`;
+  $('person-map-title').innerHTML = t().personMapTitle(state.selectedPerson.name, pls.length);
   $('person-map-places').innerHTML = pls.map(p => `<span class="city-pill">${escapeHtml(p)}</span>`).join('');
 }
 
@@ -1021,13 +1492,14 @@ function renderStats() {
   const isExcluded = (note, cat) => cat === 'Türbe / Rivayet' || /\[İbn Hacer: (?:III|IV)\. Kısım\]|\([34]\.kısım\)/i.test(String(note || ''));
   const uniquePeople = new Set([...RAW_DATA.filter(r => !isExcluded(r[2], r[5])).map(r => baseName(r[0])), ...istidrakRecords.filter(r => !isExcluded(r.note, r.category)).map(r => baseName(r.name))]).size;
 
+  const L = t();
   if ($('stats-kpis')) {
     $('stats-kpis').innerHTML = [
-      [format(totalAll), 'Toplam Sahâbî–Yer Kaydı'],
-      [format(uniquePeople), 'Tekil Sahâbî'],
-      [format(multiCityCount), `Çok Merkezli Sahâbî (2+ yer)`],
-      [format(vefatTotal), 'Vefat / Şehadet Kaydı'],
-      [format(new Set([...RAW_DATA.map(r => r[1]), ...istidrakRecords.map(r => r.place)]).size), 'Merkez / Şehir'],
+      [format(totalAll), L.statsKpiTotal],
+      [format(uniquePeople), L.statsKpiUnique],
+      [format(multiCityCount), L.statsKpiMulti],
+      [format(vefatTotal), L.statsKpiDeath],
+      [format(new Set([...RAW_DATA.map(r => r[1]), ...istidrakRecords.map(r => r.place)]).size), L.statsKpiCenters],
     ].map(([val, lbl]) => `<div class="stats-kpi"><strong>${val}</strong><span>${lbl}</span></div>`).join('');
   }
 
@@ -1042,7 +1514,7 @@ function renderStats() {
     for (const r of istidrakRecords) addReg(r.region || '4. Irâk', r.name);
     const rows = [...regStats.entries()].sort((x, y) => y[1].n - x[1].n);
     const maxTot = Math.max(1, ...rows.map(([, v]) => v.n));
-    const rowH = 26, leftW = 185, barW = 220, svgH = rows.length * rowH + 10;
+    const rowH = 26, leftW = 185, barW = 215, svgH = rows.length * rowH + 10;
     const bars = rows.map(([reg, v], idx) => {
       const y = idx * rowH + 6;
       const w = (v.n / maxTot) * barW;
@@ -1052,7 +1524,7 @@ function renderStats() {
         <text x="${(leftW + w + 6).toFixed(1)}" y="${y + 13}" font-size="10.5" fill="#475569">${format(v.n)} · ${format(v.p.size)}</text>
       </g>`;
     }).join('');
-    $('stats-region-svg').innerHTML = `<svg viewBox="0 0 480 ${svgH}" width="100%" aria-label="Bölgelere Göre Dağılım">${bars}</svg>`;
+    $('stats-region-svg').innerHTML = `<svg viewBox="0 0 490 ${svgH}" width="100%" aria-label="${escapeHtml(L.statsRegionAria)}">${bars}</svg>`;
   }
 
   // 3. Category Breakdown SVG (Combined)
@@ -1063,17 +1535,17 @@ function renderStats() {
     for (const r of istidrakRecords) catMap.set(catName(r.category), (catMap.get(catName(r.category)) || 0) + 1);
     const cats = [...catMap.entries()].sort((a, b) => b[1] - a[1]);
     const maxC = Math.max(1, ...cats.map(([, c]) => c));
-    const rowH = 26, leftW = 135, barW = 240, svgH = cats.length * rowH + 10;
+    const rowH = 26, leftW = currentLang === 'en' ? 155 : 135, barW = currentLang === 'en' ? 225 : 240, svgH = cats.length * rowH + 10;
     const bars = cats.map(([c, n], idx) => {
       const y = idx * rowH + 6;
       const w = (n / maxC) * barW;
       return `<g>
-        <text x="${leftW - 8}" y="${y + 13}" text-anchor="end" font-size="11" fill="#1e293b">${escapeHtml(c)}</text>
+        <text x="${leftW - 8}" y="${y + 13}" text-anchor="end" font-size="11" fill="#1e293b">${escapeHtml(categoryLabel(c))}</text>
         <rect x="${leftW}" y="${y + 2}" width="${w.toFixed(1)}" height="14" rx="2" fill="#2c5282"></rect>
-        <text x="${(leftW + w + 6).toFixed(1)}" y="${y + 13}" font-size="10.5" fill="#475569">${format(n)} (${n * 100 / totalAll < 1 ? '<%1' : '%' + Math.round(n * 100 / totalAll)})</text>
+        <text x="${(leftW + w + 6).toFixed(1)}" y="${y + 13}" font-size="10.5" fill="#475569">${format(n)} (${L.pctFmt(n * 100 / totalAll)})</text>
       </g>`;
     }).join('');
-    $('stats-category-svg').innerHTML = `<svg viewBox="0 0 460 ${svgH}" width="100%" aria-label="İlişki Türlerine Göre Dağılım">${bars}</svg>`;
+    $('stats-category-svg').innerHTML = `<svg viewBox="0 0 475 ${svgH}" width="100%" aria-label="${escapeHtml(L.statsCategoryAria)}">${bars}</svg>`;
   }
 
   // 4. Bar lists (Combined cities, regions, multi-city sahaba, istidrak breakdown)
@@ -1084,21 +1556,21 @@ function renderStats() {
 
   const ranked = [...allPeopleMap.entries()].map(([name, s]) => [name, s.size]).sort(byCount);
   $('stats-people').innerHTML = ranked.slice(0, 15).map(([name, count]) =>
-    `<li>${personButton(name)}<small>${format(count)} merkez</small></li>`).join('');
+    `<li>${personButton(name)}<small>${format(count)} ${L.centerWord}</small></li>`).join('');
 
 }
 
 function exportDirectory() {
+  const L = t();
   const place = $('city').value;
   const rows = directoryEntries().flatMap(entry => {
     const atlas = entry.atlasRows.map(([name, city, note, source, , kind]) =>
-      [entry.name, name, city, 'Akgün', kind, note, source]);
+      [entry.name, name, city, 'Akgün', categoryLabel(kind), note, source]);
     const pilot = entry.istidrak.flatMap(item => (item.evidence.length ? item.evidence : [['', '']]).map(([note, source]) =>
-      [entry.name, item.name, item.place, 'İstidrak', item.category || 'İstidrak', note, source]));
+      [entry.name, item.name, item.place, L.istidrakLabel, categoryLabel(item.category || 'İstidrak'), note, source]));
     return [...atlas, ...pilot];
   });
-  saveCsv(rows, ['DİZİN_ADI', 'KAYNAKTAKİ_AD', 'YER', 'ÇALIŞMA', 'İLİŞKİ_VEYA_DURUM', 'İBARE', 'KLASİK_ATIF'],
-    `sahabe_${normalize(place || 'cografyasi')}_kaynakli.csv`);
+  saveCsv(rows, L.csvHeaders, L.csvFilename(place));
 }
 
 let toastTimeout;
@@ -1118,7 +1590,7 @@ function saveCsv(rows, headers, filename) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
   $('toast').hidden = false;
-  $('toast').textContent = `${format(rows.length)} kayıt için CSV hazırlandı.`;
+  $('toast').textContent = t().toastCsv(rows.length);
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => { $('toast').hidden = true; }, 3200);
 }
@@ -1243,9 +1715,10 @@ function syncMapSelection() {
 
 function renderMapPoints() {
   visibleCities = mapped.filter(city => !state.region || city.region === state.region);
+  const L = t();
   const nodes = [...visibleCities].sort((a, b) => cityCount(b) - cityCount(a)).map(city => {
     const isArea = REGION_AREAS.has(city.name);
-    const label = `${city.name}${isArea ? ' (bölge adı)' : ''}, ${format(cityCount(city))} kayıt`;
+    const label = `${city.name}${isArea ? L.markerAreaSuffix : ''}, ${format(cityCount(city))} ${L.recordWord}`;
     const group = svg('g', { class: 'map-marker', role: 'button', 'aria-label': label });
     group.dataset.marker = city.name;
     const title = svg('title');
@@ -1254,7 +1727,7 @@ function renderMapPoints() {
     const hit = svg('circle', { r: Math.max(radius, 10), fill: 'transparent' });
     const point = svg('circle', { class: isArea ? 'point area' : 'point', r: radius });
     const labelEl = svg('text', { y: -radius - 4, 'aria-hidden': 'true' });
-    labelEl.textContent = isArea ? `${city.name} (bölge)` : city.name;
+    labelEl.textContent = isArea ? `${city.name}${L.markerAreaShort}` : city.name;
     group.append(title, hit, point, labelEl);
     return group;
   });
@@ -1264,7 +1737,7 @@ function renderMapPoints() {
     : RAW_DATA.length + istidrakRecords.length;
   const count = visibleCities.reduce((sum, city) => sum + cityCount(city), 0);
   const regionalCities = state.region ? cities.filter(city => city.region === state.region).length : cities.length;
-  $('map-coverage').textContent = `${format(visibleCities.length)} / ${format(regionalCities)} merkez · ${format(count)} / ${format(regionalTotal)} kayıt`;
+  $('map-coverage').textContent = L.mapCoverage(visibleCities.length, regionalCities, count, regionalTotal);
   $('map-empty').hidden = !!visibleCities.length;
   for (const id of ['map-overview', 'map-anatolia']) {
     $(id).setAttribute('aria-pressed', String(state.region === (id === 'map-anatolia' ? ANATOLIA : '')));
@@ -1301,9 +1774,11 @@ async function loadLand() {
       return 'M' + points.map(point => point.map(n => n.toFixed(3)).join(',')).join('L') + 'Z';
     }).join(' ') }));
     $('map-land').replaceChildren(...paths);
-    $('map-source').innerHTML = 'Altlık <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>';
+    state.landStatus = 'ok';
+    $('map-source').innerHTML = t().mapSourceOk;
   } catch {
-    $('map-source').textContent = 'Harita altlığına ulaşılamadı. Konumlar koordinat ızgarasında gösteriliyor.';
+    state.landStatus = 'fail';
+    $('map-source').textContent = t().mapSourceFail;
   }
 }
 
@@ -1355,33 +1830,170 @@ function bindMap() {
 }
 
 
-function initialize() {
-  {
-    const baseName = s => String(s).replace(/(\s*\((?:ö\.\s*)?\d+[^)]*\))+\s*$/, '').trim();
-    const isExcluded = (note, cat) => cat === 'Türbe / Rivayet' || /\[İbn Hacer: (?:III|IV)\. Kısım\]|\([34]\.kısım\)/i.test(String(note || ''));
-    const akgunPeople = new Set(RAW_DATA.filter(r => !isExcluded(r[2], r[5])).map(r => baseName(r[0])));
-    const allPeople = new Set([...akgunPeople, ...istidrakRecords.filter(r => !isExcluded(r.note, r.category)).map(r => baseName(r.name))]);
-    $('stat-akgun-people').textContent = format(akgunPeople.size);
-    $('stat-new-people').textContent = format(allPeople.size - akgunPeople.size);
-    $('stat-total-people').textContent = format(allPeople.size);
+const methCounts = (() => {
+  const baseName = s => String(s).replace(/(\s*\((?:ö\.\s*)?\d+[^)]*\))+\s*$/, '').trim();
+  const isExcluded = (note, cat) => cat === 'Türbe / Rivayet' || /\[İbn Hacer: (?:III|IV)\. Kısım\]|\([34]\.kısım\)/i.test(String(note || ''));
+  const akgunPeople = new Set(RAW_DATA.filter(r => !isExcluded(r[2], r[5])).map(r => baseName(r[0])));
+  const allPeople = new Set([...akgunPeople, ...istidrakRecords.filter(r => !isExcluded(r.note, r.category)).map(r => baseName(r.name))]);
+  return { akgun: akgunPeople.size, added: allPeople.size - akgunPeople.size, total: allPeople.size };
+})();
+
+function renderStaticTexts() {
+  const L = t();
+  document.documentElement.lang = currentLang;
+  document.title = L.pageTitle;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', L.metaDesc);
+
+  $('skip-link').textContent = L.skip;
+  $('brand-title').textContent = L.brandTitle;
+  $('brand-sub').textContent = L.brandSub;
+  $('site-nav').setAttribute('aria-label', L.navAria);
+  $('lang-switch').setAttribute('aria-label', L.langAria);
+  $('nav-atlas').textContent = L.navAtlas;
+  $('nav-dizin').textContent = L.navDizin;
+  $('nav-istatistik').textContent = L.navIstatistik;
+  $('nav-metodoloji').textContent = L.navMetodoloji;
+  $('export-all').textContent = L.exportAll;
+
+  for (const btn of $('lang-switch').querySelectorAll('[data-lang]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
   }
-    $('metrics').innerHTML = [
-    [RAW_DATA.length + istidrakRecords.length, 'Toplam kayıt (Akgün + İstidrak)'],
-    [RAW_DATA.length, 'Akgün kaydı'],
-    [istidrakRecords.length, 'İstidrak kaydı'],
-    [centers.size, 'Merkez / şehir'],
+
+  $('hero-eyebrow').textContent = L.heroEyebrow;
+  $('page-title').textContent = L.heroTitle;
+  $('hero-desc').textContent = L.heroDesc;
+  $('hero-credit').innerHTML = L.heroCredit;
+  $('metrics').setAttribute('aria-label', L.metricsAria);
+  $('metrics').innerHTML = [
+    [RAW_DATA.length + istidrakRecords.length, L.metricTotal],
+    [RAW_DATA.length, L.metricAkgun],
+    [istidrakRecords.length, L.metricIstidrak],
+    [centers.size, L.metricCenters],
   ].map(([total, label]) => `<div><dt>${label}</dt><dd>${format(total)}</dd></div>`).join('');
-  const regionItems = orderedRegions.map(([region, count]) => [region, `${regionLabel(region)} (${format(count + istidrakRecords.filter(r => (r.region || centers.get(r.place)?.region) === region).length)})`]);
-  selectOptions($('atlas-region'), 'Tüm bölgeler', regionItems);
-  selectOptions($('region'), 'Tüm bölgeler', regionItems);
-  selectOptions($('category'), 'Tüm ilişki türleri', [...new Map([...rankedCategories.map(([name]) => [name, name]), ...[...new Set(istidrakRecords.map(r => r.category))].filter(Boolean).map(name => [name, name])])].map(([name]) => [name, name]));
+
+  $('atlas-title').textContent = L.atlasTitle;
+  $('atlas-sub').textContent = L.atlasSub;
+  $('lbl-atlas-region').textContent = L.lblAtlasRegion;
+  $('clear-person-map').textContent = L.clearPersonMap;
+  $('map-overview').textContent = L.mapOverview;
+  $('map-anatolia').textContent = L.mapAnatolia;
+  $('map-google-text').textContent = L.mapGoogleText;
+  $('map-google-link').href = `https://www.google.com/maps/d/viewer?mid=13Yrgk1wr2_8JjSVdjLHP4K25Iw0TXXU&hl=${L.mapGoogleHl}`;
+  $('map-zoom-group').setAttribute('aria-label', L.zoomAria);
+  $('zoom-out').setAttribute('aria-label', L.zoomOutAria);
+  $('zoom-in').setAttribute('aria-label', L.zoomInAria);
+  $('map').setAttribute('aria-label', L.mapAria);
+  $('map-empty').textContent = L.mapEmpty;
+  $('map-legend').innerHTML = L.mapLegend;
+  if (state.landStatus === 'ok') $('map-source').innerHTML = L.mapSourceOk;
+  else if (state.landStatus === 'fail') $('map-source').textContent = L.mapSourceFail;
+  $('open-city').innerHTML = L.openCity;
+
+  $('city-browser-title').textContent = L.cityBrowserTitle;
+  $('lbl-city-search').textContent = L.lblCitySearch;
+  $('city-search').placeholder = L.citySearchPh;
+  $('lbl-city-sort').textContent = L.lblCitySort;
+  $('city-sort').options[0].textContent = L.citySortAlpha;
+  $('city-sort').options[1].textContent = L.citySortCount;
+  $('alphabet').setAttribute('aria-label', L.alphabetAria);
+
+  $('directory-title').textContent = L.dirTitle;
+  $('directory-sub').textContent = L.dirSub;
+  $('lbl-dir-search').textContent = L.lblDirSearch;
+  $('search').placeholder = L.dirSearchPh;
+  $('lbl-dir-region').textContent = L.lblDirRegion;
+  $('lbl-dir-city').textContent = L.lblDirCity;
+  $('lbl-dir-category').textContent = L.lblDirCategory;
+  $('lbl-dir-author').textContent = L.lblDirAuthor;
+  $('directory-author').options[0].textContent = L.authorAll;
+  $('directory-author').options[1].textContent = L.authorAkgun;
+  $('directory-author').options[2].textContent = L.authorIstidrak;
+  $('clear').textContent = L.clearFilters;
+  $('export-filtered').innerHTML = L.exportFiltered;
+  $('directory-table').setAttribute('aria-label', L.dirTableAria);
+  $('th-name').textContent = L.thName;
+  $('th-cities').textContent = L.thCities;
+  $('th-category').textContent = L.thCategory;
+  $('th-note').textContent = L.thNote;
+  $('th-source').textContent = L.thSource;
+  $('lbl-page-size').textContent = L.lblPageSize;
+  $('prev').textContent = L.prevPage;
+  $('next').textContent = L.nextPage;
+
+  $('stats-title').textContent = L.statsTitle;
+  $('stats-sub').textContent = L.statsSub;
+  $('stats-region-title').innerHTML = L.statsRegionTitle;
+  $('stats-category-title').textContent = L.statsCategoryTitle;
+  $('stats-top-cities-title').textContent = L.statsTopCities;
+  $('stats-top-people-title').textContent = L.statsTopPeople;
+
+  $('meth-title').textContent = L.methTitle;
+  $('meth-lead').innerHTML = L.methLead;
+  $('meth-grid').innerHTML = L.methCardsHtml(format(methCounts.akgun), format(methCounts.added), format(methCounts.total));
+
+  $('footer-title').textContent = L.footerTitle;
+  $('footer-desc').innerHTML = L.footerDesc;
+  $('profile-show-map').textContent = L.profileShowMap;
+  $('profile-close').setAttribute('aria-label', L.profileCloseAria);
+}
+
+function renderLocalizedSelects() {
+  const L = t();
+  const prevAtlasRegion = $('atlas-region').value || state.region;
+  const prevDirRegion = $('region').value;
+  const prevCategory = $('category').value;
+
+  const regionItems = orderedRegions.map(([region, count]) => [
+    region,
+    `${regionLabel(region)} (${format(count + istidrakRecords.filter(r => (r.region || centers.get(r.place)?.region) === region).length)})`
+  ]);
+  selectOptions($('atlas-region'), L.allRegions, regionItems);
+  selectOptions($('region'), L.allRegions, regionItems);
+  $('atlas-region').value = prevAtlasRegion;
+  $('region').value = prevDirRegion;
+
+  const allCats = [...new Map([
+    ...rankedCategories.map(([name]) => [name, name]),
+    ...[...new Set(istidrakRecords.map(r => r.category))].filter(Boolean).map(name => [name, name])
+  ])].map(([name]) => [name, categoryLabel(name)]);
+  selectOptions($('category'), L.allCategories, allCats);
+  $('category').value = prevCategory;
   renderCityOptions();
+}
+
+function setLanguage(lang, isInit = false) {
+  if (lang !== 'tr' && lang !== 'en') return;
+  currentLang = lang;
+  collator = new Intl.Collator(lang === 'en' ? 'en' : 'tr', { sensitivity: 'base' });
+  numbers = new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'tr-TR');
+  try { localStorage.setItem('sahabe_atlas_lang', lang); } catch {}
+
+  renderStaticTexts();
+  renderLocalizedSelects();
   renderCityDetail();
   renderCityBrowser();
   renderDirectory();
   renderStats();
+  renderPersonMapBanner();
+  if (!isInit) {
+    renderMapPoints();
+    if ($('profile').open && state.openProfile) {
+      openProfile(state.openProfile.person, state.openProfile.sourceId, false);
+    }
+  }
+}
+
+function initialize() {
+  setLanguage(currentLang, true);
   bindMap();
   renderPage();
+  $('lang-switch').addEventListener('click', event => {
+    const btn = event.target.closest('[data-lang]');
+    if (!btn || btn.dataset.lang === currentLang) return;
+    setLanguage(btn.dataset.lang);
+  });
+  $('profile').addEventListener('close', () => { state.openProfile = null; });
   window.addEventListener('hashchange', () => renderPage(true));
   $('city-grid').addEventListener('click', event => {
     const button = event.target.closest('[data-city]');
