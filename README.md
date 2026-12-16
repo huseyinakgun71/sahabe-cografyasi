@@ -77,6 +77,11 @@ Dr. Abdülcelil Alpkıray’ın çalışmalarından kontrollü bir şekilde isti
 - **Anadolu:** Tespitler imkân ölçüsünde kaynaklarla karşılaştırılmıştır. Tâbiîn neslinden olduğu sabit olan şahıslara dair olanlar ile isim, tarih veya yer bakımından hatalı olduğu anlaşılanlar alınmamıştır. Anadolu için daha geniş bir ölçü benimsenmiş, yalnız fetih anlatılarına veya yerel rivayete dayanan bilgiler de dayanağı belirtilerek kaydedilmiştir. Başka bir yerde vefat ettiği bilinen kimselerin Anadolu’da medfun olduğu kabul edilmemiştir. Arapça ibaresi bulunmayan üç kayıt bu gruptadır. Sahâbîliği tanınmayan iki şahsa ait “Türbe / Rivayet” kayıtları tekil sahâbî toplamına dâhil edilmez.
 - **İran ve çevresi:** Her kayıt için kaynak ibaresi aranmıştır. İbaresi tespit edilemeyenler ile sahâbîliği sabit olmayan şahıslara dair olanlar alınmamıştır.
 
+**Kaynakça**
+
+- Alpkıray, Abdulcelil. “İran Coğrafyasındaki Sahâbe Hareketliliğinin Dijital Konumlandırması”. *Akademik Siyer Dergisi* 14 (Aralık 2026), 230-271.
+- Alpkıray, Abdulcelil. “Türkiye Coğrafyasında Bulunan Sahâbîler”. *Harran İlahiyat Dergisi* 55 (Haziran 2026), 184-214. https://doi.org/10.30623/hij.1853514
+
 ## Yapay zekâ kullanımı
 
 Bu çalışma yapay zekâ (Claude) ve Şâmile (el-Mektebetü’ş-Şâmile) destekli olarak hazırlanmıştır. Kayıtlar, yüklenen kaynak metinlerle karşılaştırılmıştır. Yine de her kaydın sayfa ve ibare bakımından, atıf yapmadan önce asıl kaynaktan kontrol edilmesi tavsiye edilir.
