@@ -284,6 +284,18 @@ th[aria-sort=descending] button::after { content: " ↓"; }
   .lang-switch button { padding: 4px 7px; font-size: .74rem; }
 }
 
+
+/* Atıf kartı (Metodoloji & Analiz) */
+.cite-card { padding: 1.2rem 1.35rem; margin-bottom: 1.1rem; }
+.cite-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.cite-head h3 { margin: 0; font-family: var(--serif); font-size: 1.2rem; color: var(--dark); }
+.cite-group { display: grid; gap: 11px; }
+.cite-label { font-size: .78rem; font-weight: 650; color: var(--muted); margin-bottom: 5px; }
+.cite-box { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; font-size: .88rem; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere; }
+.cite-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.cite-fallback { margin-top: 10px; display: grid; gap: 5px; }
+.cite-fallback label { font-size: .78rem; color: var(--muted); }
+.cite-fallback textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); font: inherit; font-size: .82rem; resize: vertical; }
 </style>
 </head>
 <body>
@@ -435,6 +447,30 @@ th[aria-sort=descending] button::after { content: " ↓"; }
         <div>
           <h2 id="meth-title" tabindex="-1">Metodoloji ve İstidrak İlkeleri</h2>
           <p class="lead" id="meth-lead">Bu atlasın temelini, Hüseyin Akgün’ün <em>Sahâbe Coğrafyası</em> adlı eserinde (Gece Kitaplığı, 2015) takip ettiği usûl ve topladığı veriler oluşturur. Akgün’ün çalışmasında bulunmayan şahıs ve yer kayıtları ise <strong>istidrak</strong> adıyla ayrıca işaretlenerek eklenmiştir.</p>
+        </div>
+      </div>
+      <div class="card cite-card" id="cite-card">
+        <div class="cite-head">
+          <h3 id="cite-title">Atıf</h3>
+          <span class="tag" id="cite-badge">İSNAD &amp; APA 7</span>
+        </div>
+        <div class="cite-group">
+          <div>
+            <div class="cite-label" id="cite-isnad-label">İSNAD Atıf Sistemi</div>
+            <div class="cite-box" id="cite-isnad-text"></div>
+          </div>
+          <div>
+            <div class="cite-label" id="cite-apa-label">APA 7</div>
+            <div class="cite-box" id="cite-apa-text"></div>
+          </div>
+        </div>
+        <div class="cite-actions">
+          <button type="button" class="button" id="copy-cite-isnad">İSNAD atfını kopyala</button>
+          <button type="button" class="button" id="copy-cite-apa">APA atfını kopyala</button>
+        </div>
+        <div class="cite-fallback" id="cite-fallback-box" hidden>
+          <label for="cite-fallback-input" id="cite-fallback-label">Otomatik kopyalama engellendiyse metni buradan seçip kopyalayabilirsiniz:</label>
+          <textarea id="cite-fallback-input" rows="2" readonly></textarea>
         </div>
       </div>
       <div class="meth-grid" id="meth-grid">
@@ -703,6 +739,16 @@ const I18N = {
     toastCsv: n => `${format(n)} kayıt için CSV hazırlandı.`,
     footerTitle: 'Sahâbe Coğrafyası',
     footerDesc: 'Prof. Dr. Hüseyin Akgün, <cite>Sahâbe Coğrafyası</cite> (1999 Yüksek Lisans Tezi; Gece Kitaplığı, 1. bs., Ocak 2015) ile klasik tabakât ve tarih kaynaklarından (<em>el-İsâbe</em>, <em>Üsdü’l-gâbe</em>, <em>el-İstî‘âb</em>, <em>et-Tabakâtü’l-kübrâ</em>) İbn Hacer kriterlerine göre derlenen istidraklar.',
+    citeTitle: 'Atıf',
+    citeBadge: 'İSNAD & APA 7',
+    citeIsnadLabel: 'İSNAD Atıf Sistemi',
+    citeApaLabel: 'APA 7',
+    citeCopyIsnad: 'İSNAD atfını kopyala',
+    citeCopyApa: 'APA atfını kopyala',
+    citeCopiedIsnad: 'İSNAD atfı panoya kopyalandı.',
+    citeCopiedApa: 'APA 7 atfı panoya kopyalandı.',
+    citeFallbackLabel: 'Otomatik kopyalama engellendiyse metni buradan seçip kopyalayabilirsiniz:',
+    citeFallbackToast: 'Atfı aşağıdaki kutudan seçip kopyalayabilirsiniz.',
     methTitle: 'Metodoloji ve İstidrak İlkeleri',
     methLead: 'Bu atlasın temelini, Hüseyin Akgün’ün <em>Sahâbe Coğrafyası</em> adlı eserinde (Gece Kitaplığı, 2015) takip ettiği usûl ve topladığı veriler oluşturur. Akgün’ün çalışmasında bulunmayan şahıs ve yer kayıtları ise <strong>istidrak</strong> adıyla ayrıca işaretlenerek eklenmiştir.',
     methCardsHtml: (akgunN, newN, totalN) => `
@@ -869,6 +915,16 @@ const I18N = {
     toastCsv: n => `CSV prepared for ${format(n)} records.`,
     footerTitle: 'Geography of the Sahāba',
     footerDesc: 'Prof. Dr. Hüseyin Akgün, <cite>Sahâbe Coğrafyası</cite> (1999 MA Thesis; Gece Kitaplığı, 1st ed., Jan 2015) combined with istidrāk additions compiled from classical ṭabaqāt and historical sources (<em>al-Iṣāba</em>, <em>Usd al-ghāba</em>, <em>al-Istīʿāb</em>, <em>al-Ṭabaqāt al-kubrā</em>) following Ibn Ḥajar’s criteria.',
+    citeTitle: 'Citation',
+    citeBadge: 'ISNAD & APA 7',
+    citeIsnadLabel: 'ISNAD Citation Style',
+    citeApaLabel: 'APA 7',
+    citeCopyIsnad: 'Copy ISNAD citation',
+    citeCopyApa: 'Copy APA citation',
+    citeCopiedIsnad: 'ISNAD citation copied to clipboard.',
+    citeCopiedApa: 'APA 7 citation copied to clipboard.',
+    citeFallbackLabel: 'If automatic copying is blocked, select and copy the citation below:',
+    citeFallbackToast: 'Select and copy the citation below.',
     methTitle: 'Methodology & Istidrāk Principles',
     methLead: 'This atlas builds upon the methodology and dataset of Hüseyin Akgün’s <em>Sahâbe Coğrafyası</em> (Gece Kitaplığı, 2015). Companions and place records absent from Akgün’s study have been separately tagged and added as <strong>istidrāk</strong> (supplemental findings).',
     methCardsHtml: (akgunN, newN, totalN) => `
@@ -1595,6 +1651,101 @@ function saveCsv(rows, headers, filename) {
   toastTimeout = setTimeout(() => { $('toast').hidden = true; }, 3200);
 }
 
+function showToastMessage(message) {
+  $('toast').hidden = false;
+  $('toast').textContent = message;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { $('toast').hidden = true; }, 3200);
+}
+
+function getLiveCitationUrl() {
+  try {
+    const href = window.location && window.location.href ? window.location.href : '';
+    if (/^https?:\/\//i.test(href) && !/localhost|127\.0\.0\.1|googleusercontent|usercontent/i.test(href)) {
+      return href.split('#')[0];
+    }
+  } catch {}
+  return '';
+}
+
+function getAtlasCitations(lang) {
+  const isEn = lang === 'en';
+  const liveUrl = getLiveCitationUrl();
+  const accessDate = new Date().toLocaleDateString(isEn ? 'en-US' : 'tr-TR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  if (isEn) {
+    const urlIsnad = liveUrl ? ` Accessed ${accessDate}. ${liveUrl}` : '';
+    const urlApa = liveUrl ? ` ${liveUrl}` : '';
+    return {
+      isnadHtml: `Akgün, Hüseyin. <em>Geography of the Sahāba: Digital Atlas &amp; Directory</em> (based on <em>Sahâbe Coğrafyası</em>, Gece Kitaplığı, 2015, with classical ṭabaqāt istidrāk additions). 2026.${urlIsnad}`,
+      isnadText: `Akgün, Hüseyin. Geography of the Sahāba: Digital Atlas & Directory (based on Sahâbe Coğrafyası, Gece Kitaplığı, 2015, with classical ṭabaqāt istidrāk additions). 2026.${urlIsnad}`,
+      apaHtml: `Akgün, H. (2026). <em>Geography of the Sahāba: Digital atlas &amp; directory</em> [Digital atlas and data set]. Based on <em>Sahâbe Coğrafyası</em> (Gece Kitaplığı, 2015).${urlApa}`,
+      apaText: `Akgün, H. (2026). Geography of the Sahāba: Digital atlas & directory [Digital atlas and data set]. Based on Sahâbe Coğrafyası (Gece Kitaplığı, 2015).${urlApa}`,
+    };
+  }
+  const urlIsnad = liveUrl ? ` Erişim ${accessDate}. ${liveUrl}` : '';
+  const urlApa = liveUrl ? ` ${liveUrl}` : '';
+  return {
+    isnadHtml: `Akgün, Hüseyin. <em>Sahâbe Coğrafyası: Dijital Atlas ve Dizin</em> (<em>Sahâbe Coğrafyası</em>, Gece Kitaplığı, 2015 ve klasik tabakât istidrakları). 2026.${urlIsnad}`,
+    isnadText: `Akgün, Hüseyin. Sahâbe Coğrafyası: Dijital Atlas ve Dizin (Sahâbe Coğrafyası, Gece Kitaplığı, 2015 ve klasik tabakât istidrakları). 2026.${urlIsnad}`,
+    apaHtml: `Akgün, H. (2026). <em>Sahâbe Coğrafyası: Dijital atlas ve dizin</em> [Dijital atlas ve veri seti]. <em>Sahâbe Coğrafyası</em> (Gece Kitaplığı, 2015) temelinde.${urlApa}`,
+    apaText: `Akgün, H. (2026). Sahâbe Coğrafyası: Dijital atlas ve dizin [Dijital atlas ve veri seti]. Sahâbe Coğrafyası (Gece Kitaplığı, 2015) temelinde.${urlApa}`,
+  };
+}
+
+function renderCitationCard() {
+  const L = t();
+  const cites = getAtlasCitations(currentLang);
+  if ($('cite-title')) $('cite-title').textContent = L.citeTitle;
+  if ($('cite-badge')) $('cite-badge').textContent = L.citeBadge;
+  if ($('cite-isnad-label')) $('cite-isnad-label').textContent = L.citeIsnadLabel;
+  if ($('cite-apa-label')) $('cite-apa-label').textContent = L.citeApaLabel;
+  if ($('cite-isnad-text')) $('cite-isnad-text').innerHTML = cites.isnadHtml;
+  if ($('cite-apa-text')) $('cite-apa-text').innerHTML = cites.apaHtml;
+  if ($('copy-cite-isnad')) $('copy-cite-isnad').textContent = L.citeCopyIsnad;
+  if ($('copy-cite-apa')) $('copy-cite-apa').textContent = L.citeCopyApa;
+  if ($('cite-fallback-label')) $('cite-fallback-label').textContent = L.citeFallbackLabel;
+}
+
+function copyCitationText(text, successMsg) {
+  const runFallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    ta.remove();
+    if (copied) {
+      showToastMessage(successMsg);
+    } else {
+      const box = $('cite-fallback-box');
+      const input = $('cite-fallback-input');
+      if (box && input) {
+        input.value = text;
+        box.hidden = false;
+        input.focus();
+        input.select();
+      }
+      showToastMessage(t().citeFallbackToast);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToastMessage(successMsg)).catch(runFallback);
+  } else {
+    runFallback();
+  }
+}
+
 function renderPage(focus = false) {
   const tabs = [...document.querySelectorAll('nav a')];
   const active = tabs.find(link => link.hash === location.hash) || tabs[0];
@@ -1931,6 +2082,7 @@ function renderStaticTexts() {
   $('meth-title').textContent = L.methTitle;
   $('meth-lead').innerHTML = L.methLead;
   $('meth-grid').innerHTML = L.methCardsHtml(format(methCounts.akgun), format(methCounts.added), format(methCounts.total));
+  renderCitationCard();
 
   $('footer-title').textContent = L.footerTitle;
   $('footer-desc').innerHTML = L.footerDesc;
@@ -2044,6 +2196,12 @@ function initialize() {
   $('clear').addEventListener('click', () => { resetDirectory(); $('search').focus(); });
   $('export-all').addEventListener('click', () => { const prev = directoryFields.map(f => f.value); directoryFields.forEach(f => { f.value = ''; }); exportDirectory(); directoryFields.forEach((f, i) => { f.value = prev[i]; }); });
   $('export-filtered').addEventListener('click', () => exportDirectory());
+  if ($('copy-cite-isnad')) $('copy-cite-isnad').addEventListener('click', () => {
+    copyCitationText(getAtlasCitations(currentLang).isnadText, t().citeCopiedIsnad);
+  });
+  if ($('copy-cite-apa')) $('copy-cite-apa').addEventListener('click', () => {
+    copyCitationText(getAtlasCitations(currentLang).apaText, t().citeCopiedApa);
+  });
 }
 
 initialize();
